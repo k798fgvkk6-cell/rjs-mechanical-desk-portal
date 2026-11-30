@@ -360,6 +360,221 @@
     .bright-mode .text-cyan-400 {
       color: #0891b2 !important;
     }
+
+    /* CALENDAR SPOTLIGHT BANNER & ACTIVE/TODAY/SELECTED CARDS — LIGHT MODE ONLY */
+    .bright-mode .cal-spotlight-banner {
+      background-image: none !important;
+    }
+
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] {
+      background-color: #ecfdf5 !important;
+      border-color: #6ee7b7 !important;
+      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.18) !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-divider {
+      border-color: #a7f3d0 !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-title,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-events-label,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-note-label,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-note {
+      color: #065f46 !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-events {
+      color: #0f172a !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-status-pill {
+      background-color: #d1fae5 !important;
+      border-color: #6ee7b7 !important;
+      color: #065f46 !important;
+      box-shadow: none !important;
+    }
+
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] {
+      background-color: #fffbeb !important;
+      border-color: #fcd34d !important;
+      box-shadow: 0 6px 20px -4px rgba(245, 158, 11, 0.18) !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-divider {
+      border-color: #fde68a !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-title,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-events-label,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-note-label,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-note {
+      color: #78350f !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-events {
+      color: #0f172a !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-status-pill {
+      background-color: #fef3c7 !important;
+      border-color: #fcd34d !important;
+      color: #78350f !important;
+      box-shadow: none !important;
+    }
+
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] {
+      background-color: #fef2f2 !important;
+      border-color: #fda4af !important;
+      box-shadow: 0 6px 20px -4px rgba(244, 63, 94, 0.18) !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-divider {
+      border-color: #fecdd3 !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-title,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-events-label,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-note-label,
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-note {
+      color: #881337 !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-events {
+      color: #0f172a !important;
+    }
+    .bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-status-pill {
+      background-color: #ffe4e6 !important;
+      border-color: #fda4af !important;
+      color: #881337 !important;
+      box-shadow: none !important;
+    }
+
+    .bright-mode .cal-spotlight-banner[data-cal-impact="NEUTRAL"] {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .bright-mode .cal-spotlight-reset-btn {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1) !important;
+    }
+    .bright-mode .cal-spotlight-reset-btn:hover {
+      background-color: #f1f5f9 !important;
+    }
+
+    .bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="TRADABLE"],
+    .bright-mode [data-cal-impact="TRADABLE"] .cal-rel-badge[data-rel-type="today"] {
+      background-color: #d1fae5 !important;
+      border-color: #34d399 !important;
+      color: #065f46 !important;
+      box-shadow: none !important;
+    }
+    .bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="TRADABLE"] > span,
+    .bright-mode [data-cal-impact="TRADABLE"] .cal-rel-badge[data-rel-type="today"] > span {
+      background-color: #10b981 !important;
+    }
+
+    .bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="RISKY"],
+    .bright-mode [data-cal-impact="RISKY"] .cal-rel-badge[data-rel-type="today"] {
+      background-color: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #78350f !important;
+      box-shadow: none !important;
+    }
+    .bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="RISKY"] > span,
+    .bright-mode [data-cal-impact="RISKY"] .cal-rel-badge[data-rel-type="today"] > span {
+      background-color: #f59e0b !important;
+    }
+
+    .bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="DONT_TRADE"],
+    .bright-mode [data-cal-impact="DONT_TRADE"] .cal-rel-badge[data-rel-type="today"] {
+      background-color: #ffe4e6 !important;
+      border-color: #fb7185 !important;
+      color: #881337 !important;
+      box-shadow: none !important;
+    }
+    .bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="DONT_TRADE"] > span,
+    .bright-mode [data-cal-impact="DONT_TRADE"] .cal-rel-badge[data-rel-type="today"] > span {
+      background-color: #f43f5e !important;
+    }
+
+    .bright-mode .cal-rel-badge[data-rel-type="future"] {
+      background-color: #e0f2fe !important;
+      border-color: #7dd3fc !important;
+      color: #0369a1 !important;
+      box-shadow: none !important;
+    }
+    .bright-mode .cal-rel-badge[data-rel-type="past"] {
+      background-color: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+      box-shadow: none !important;
+    }
+
+    .bright-mode .cal-day-card[data-cal-highlight="true"] {
+      background-image: none !important;
+    }
+
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] {
+      background-color: #ecfdf5 !important;
+      border-color: #34d399 !important;
+      --tw-ring-color: rgba(16, 185, 129, 0.35) !important;
+      box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.18) !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-pill,
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-status-pill {
+      background-color: #d1fae5 !important;
+      border-color: #6ee7b7 !important;
+      color: #065f46 !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-events {
+      color: #0f172a !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-note-row {
+      border-top-color: #a7f3d0 !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-note-row strong,
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-note-text {
+      color: #065f46 !important;
+    }
+
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] {
+      background-color: #fffbeb !important;
+      border-color: #fbbf24 !important;
+      --tw-ring-color: rgba(245, 158, 11, 0.4) !important;
+      box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.18) !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-pill,
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-status-pill {
+      background-color: #fef3c7 !important;
+      border-color: #fcd34d !important;
+      color: #78350f !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-events {
+      color: #0f172a !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-note-row {
+      border-top-color: #fde68a !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-note-row strong,
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-note-text {
+      color: #78350f !important;
+    }
+
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] {
+      background-color: #fef2f2 !important;
+      border-color: #fb7185 !important;
+      --tw-ring-color: rgba(244, 63, 94, 0.35) !important;
+      box-shadow: 0 4px 14px -2px rgba(244, 63, 94, 0.18) !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-pill,
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-status-pill {
+      background-color: #ffe4e6 !important;
+      border-color: #fda4af !important;
+      color: #881337 !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-events {
+      color: #0f172a !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-note-row {
+      border-top-color: #fecdd3 !important;
+    }
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-note-row strong,
+    .bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-note-text {
+      color: #881337 !important;
+    }
   </style>
 </head>
 <body class="selection:bg-emerald-500/25 selection:text-emerald-200">
@@ -442,22 +657,22 @@
     
     <!-- HEADER ECOSYSTEM -->
     <header class="border-b border-hairline bg-[#07090e]/95 backdrop-blur-md sticky top-0 z-40">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5">
         
         <!-- Left: Logo & Identity -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 shrink-0">
           <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 whitespace-nowrap">
               <span class="text-sm md:text-base font-extrabold tracking-wider text-white">RYAN JADE</span>
               <span class="text-xs font-mono text-emerald-400 font-bold">//</span>
               <span class="text-xs md:text-sm font-semibold tracking-wide text-slate-300">MECHANICAL DESK</span>
             </div>
-            <div class="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+            <div class="flex items-center gap-2 text-[10px] font-mono text-slate-400 whitespace-nowrap">
               <span class="text-emerald-400">STUDENT TERMINAL</span>
               <span>·</span>
               <span>USTECH100 EXCLUSIVE</span>
@@ -465,12 +680,12 @@
           </div>
         </div>
 
-        <!-- Center / Right: Live Clock, Countdown, Status & Logout Action -->
-        <div class="flex items-center flex-wrap gap-2.5 sm:gap-4">
+        <!-- Center / Right: Live Clock, Countdown, Status, Logout & Utility Toggles -->
+        <div class="flex items-center flex-wrap xl:flex-nowrap gap-1.5 sm:gap-2">
           
           <!-- Manila Desk Time Clock -->
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0e131e] border border-hairline">
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0e131e] border border-hairline whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div class="text-[11px] leading-tight">
@@ -480,7 +695,7 @@
           </div>
 
           <!-- Countdown to 9:30 PM NY Open -->
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
+          <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 whitespace-nowrap shrink-0">
             <div class="w-2 h-2 rounded-full bg-amber-400 tactical-pulse"></div>
             <div class="text-[11px] leading-tight">
               <div class="text-amber-400/80 text-[9px] uppercase tracking-wider font-mono">9:30 PM NY OPEN</div>
@@ -489,18 +704,18 @@
           </div>
 
           <!-- Student Trader Identity -->
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0e131e] border border-hairline">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0e131e] border border-hairline shrink-0">
+            <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
             <div class="text-[11px] leading-tight">
               <div class="text-slate-400 text-[9px] uppercase tracking-wider font-mono">ENROLLED TRADER</div>
-              <div id="headerStudentName" class="text-white font-mono font-bold truncate max-w-[140px] sm:max-w-[200px]">Ryan Jade (Admin)</div>
+              <div id="headerStudentName" class="text-white font-mono font-bold truncate max-w-[130px] 2xl:max-w-[180px]">Ryan Jade (Admin)</div>
             </div>
           </div>
 
           <!-- Staggered Tier Badge -->
-          <div id="headerTierBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border font-mono text-xs font-bold bg-amber-500/15 text-amber-300 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+          <div id="headerTierBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border font-mono text-xs font-bold whitespace-nowrap shrink-0 bg-amber-500/15 text-amber-300 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
             <span id="headerTierDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
             <span id="headerTierText">TIER: PRO VIP</span>
           </div>
@@ -510,10 +725,10 @@
             id="btnAdminStudents"
             type="button"
             onclick="openAdminStudentsModal()"
-            class="hidden px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+            class="hidden px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             title="Master Admin: Manage Student Phase 1 / Phase 2 Access"
           >
-            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
             <span>ADMIN: STUDENTS</span>
@@ -524,53 +739,55 @@
             id="btnAdminAssignments"
             type="button"
             onclick="openAdminAssignmentsModal()"
-            class="hidden px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+            class="hidden px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
             title="Master Admin: Review Student Assignments & Chart Markups"
           >
-            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
             </svg>
             <span>ADMIN: ASSIGNMENTS</span>
             <span id="adminAssignmentsPendingBadge" class="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold num-mono bg-[#0e131e] border border-hairline text-slate-300">0</span>
           </button>
 
-          <!-- Sleek LOG OUT Button in Header -->
-          <button 
-            id="btnHeaderLogout" 
-            onclick="handleLogout()" 
-            class="px-3 py-1.5 rounded-lg bg-rose-950/30 border border-rose-500/40 text-rose-300 hover:text-white hover:bg-rose-900/50 hover:border-rose-400 font-mono text-xs font-semibold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
-            title="Log Out / Lock Desk Terminal"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            <span>LOG OUT</span>
-          </button>
+          <!-- Sleek LOG OUT + Audio + Theme Controls -->
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button 
+              id="btnHeaderLogout" 
+              onclick="handleLogout()" 
+              class="px-2.5 py-1.5 rounded-lg bg-rose-950/30 border border-rose-500/40 text-rose-300 hover:text-white hover:bg-rose-900/50 hover:border-rose-400 font-mono text-xs font-semibold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              title="Log Out / Lock Desk Terminal"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>LOG OUT</span>
+            </button>
 
-          <!-- Audio Toggle Action -->
-          <button 
-            id="btnSoundToggle" 
-            class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-            title="Toggle Institutional Terminal Audio Blips"
-          >
-            <svg id="soundOnIcon" class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-            </svg>
-          </button>
+            <!-- Audio Toggle Action -->
+            <button 
+              id="btnSoundToggle" 
+              class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+              title="Toggle Institutional Terminal Audio Blips"
+            >
+              <svg id="soundOnIcon" class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </button>
 
-          <!-- Bright Mode / Dark Mode Toggle Action -->
-          <button
-            id="btnThemeToggle"
-            type="button"
-            onclick="toggleBrightMode()"
-            class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-            title="Switch to Bright Mode"
-            aria-label="Switch to Bright Mode"
-          >
-            <svg id="themeToggleIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          </button>
+            <!-- Bright Mode / Dark Mode Toggle Action -->
+            <button
+              id="btnThemeToggle"
+              type="button"
+              onclick="toggleBrightMode()"
+              class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+              title="Switch to Bright Mode"
+              aria-label="Switch to Bright Mode"
+            >
+              <svg id="themeToggleIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </button>
+          </div>
 
         </div>
 
@@ -651,25 +868,30 @@
       <!-- ============================================================== -->
       <section id="workspace-defense" class="space-y-6">
         
-        <!-- 1. TOP: NOVEMBER MASTER RISK CALENDAR (ABOVE PRE-TRADE CALCULATOR) -->
+        <!-- 1. TOP: MASTER RISK CALENDAR (ABOVE PRE-TRADE CALCULATOR) -->
         <div class="glass-card rounded-xl p-5 border-hairline">
           
-          <!-- Calendar Header & Filters -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-hairline mb-4">
+          <!-- Calendar Header, Month Switcher & Filters -->
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-hairline mb-4">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
                 <h4 class="text-sm font-bold tracking-wide text-white uppercase">CALENDAR</h4>
+                <!-- Month Switcher -->
+                <div class="flex items-center gap-1 p-0.5 bg-[#0a0d15] rounded-lg border border-hairline text-[10px] font-mono ml-1">
+                  <button type="button" onclick="switchCalendarMonth('dec2026')" id="calMonthBtn-dec2026" class="px-2.5 py-1 rounded font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 transition-colors cursor-pointer">December 2026 – Jan 1, 2027</button>
+                  <button type="button" onclick="switchCalendarMonth('nov2026')" id="calMonthBtn-nov2026" class="px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer">November 2026 (Archived)</button>
+                </div>
               </div>
-              <p class="text-[11px] font-mono mt-0.5"><span class="text-emerald-400 font-bold">TRADABLE</span> = Trade, <span class="text-amber-400 font-bold">RISKY</span> = Half Risk, <span class="text-rose-400 font-bold">DONT TRADE</span> = Go To Sleep, -ryanjadehandsome</p>
+              <p class="text-[11px] font-mono mt-1"><span class="text-emerald-400 font-bold">TRADABLE</span> = Trade, <span class="text-amber-400 font-bold">RISKY</span> = Half Risk, <span class="text-rose-400 font-bold">DONT TRADE</span> = Go To Sleep, -ryanjadehandsome</p>
             </div>
 
             <!-- Category Filter Buttons with Statistical Counts -->
-            <div class="flex items-center gap-1 p-1 bg-[#0a0d15] rounded-lg border border-hairline text-[11px] font-mono">
-              <button onclick="filterCalendar('ALL')" id="calFilterBtn-ALL" class="px-2.5 py-1 rounded font-semibold bg-slate-800 text-white transition-colors cursor-pointer">ALL (20)</button>
-              <button onclick="filterCalendar('TRADABLE')" id="calFilterBtn-TRADABLE" class="px-2.5 py-1 rounded text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">TRADABLE (11)</button>
-              <button onclick="filterCalendar('RISKY')" id="calFilterBtn-RISKY" class="px-2.5 py-1 rounded text-amber-400 hover:text-amber-300 transition-colors cursor-pointer">RISKY (4)</button>
-              <button onclick="filterCalendar('DONT_TRADE')" id="calFilterBtn-DONT_TRADE" class="px-2.5 py-1 rounded text-rose-400 hover:text-rose-300 transition-colors cursor-pointer">DONT TRADE (5)</button>
+            <div class="flex items-center gap-1 p-1 bg-[#0a0d15] rounded-lg border border-hairline text-[11px] font-mono self-start xl:self-auto">
+              <button type="button" onclick="filterCalendar('ALL')" id="calFilterBtn-ALL" class="px-2.5 py-1 rounded font-semibold bg-slate-800 text-white transition-colors cursor-pointer">ALL (25)</button>
+              <button type="button" onclick="filterCalendar('TRADABLE')" id="calFilterBtn-TRADABLE" class="px-2.5 py-1 rounded text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer">TRADABLE (13)</button>
+              <button type="button" onclick="filterCalendar('RISKY')" id="calFilterBtn-RISKY" class="px-2.5 py-1 rounded text-amber-400 hover:text-amber-300 transition-colors cursor-pointer">RISKY (8)</button>
+              <button type="button" onclick="filterCalendar('DONT_TRADE')" id="calFilterBtn-DONT_TRADE" class="px-2.5 py-1 rounded text-rose-400 hover:text-rose-300 transition-colors cursor-pointer">DONT TRADE (4)</button>
             </div>
           </div>
 
@@ -685,21 +907,21 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 <span>TRADABLE: Standard 1R</span>
               </div>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">11 Days</span>
+              <span id="calLegendCount-TRADABLE" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">13 Days</span>
             </div>
             <div class="p-2 rounded bg-amber-950/30 border border-amber-500/20 text-amber-300 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span>RISKY: Half Risk 0.5R</span>
               </div>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">4 Days</span>
+              <span id="calLegendCount-RISKY" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">8 Days</span>
             </div>
             <div class="p-2 rounded bg-rose-950/30 border border-rose-500/20 text-rose-300 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-rose-400"></span>
                 <span>DONT TRADE: Freeze Desk</span>
               </div>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">5 Days</span>
+              <span id="calLegendCount-DONT_TRADE" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">4 Days</span>
             </div>
           </div>
 
@@ -4475,10 +4697,12 @@
       playTone(720, 'sine', 0.05);
     }
 
-    // NOVEMBER USD RED-FOLDER RISK CALENDAR DATA (20-DAY ACTIVE SCHEDULE)
+    // NOVEMBER USD RED-FOLDER RISK CALENDAR DATA (ARCHIVED 20-DAY SCHEDULE)
     const NOVEMBER_CALENDAR_EVENTS = [
       {
         id: 'cal-nov-02',
+        isoDate: '2026-11-02',
+        fullDateLabel: 'November 02, 2026',
         day: 'Nov 02',
         dayNum: 2,
         impact: 'TRADABLE',
@@ -4488,6 +4712,8 @@
       },
       {
         id: 'cal-nov-03',
+        isoDate: '2026-11-03',
+        fullDateLabel: 'November 03, 2026',
         day: 'Nov 03',
         dayNum: 3,
         impact: 'RISKY',
@@ -4497,6 +4723,8 @@
       },
       {
         id: 'cal-nov-04',
+        isoDate: '2026-11-04',
+        fullDateLabel: 'November 04, 2026',
         day: 'Nov 04',
         dayNum: 4,
         impact: 'TRADABLE',
@@ -4506,6 +4734,8 @@
       },
       {
         id: 'cal-nov-05',
+        isoDate: '2026-11-05',
+        fullDateLabel: 'November 05, 2026',
         day: 'Nov 05',
         dayNum: 5,
         impact: 'TRADABLE',
@@ -4515,6 +4745,8 @@
       },
       {
         id: 'cal-nov-06',
+        isoDate: '2026-11-06',
+        fullDateLabel: 'November 06, 2026',
         day: 'Nov 06',
         dayNum: 6,
         impact: 'DONT_TRADE',
@@ -4524,6 +4756,8 @@
       },
       {
         id: 'cal-nov-09',
+        isoDate: '2026-11-09',
+        fullDateLabel: 'November 09, 2026',
         day: 'Nov 09',
         dayNum: 9,
         impact: 'TRADABLE',
@@ -4533,6 +4767,8 @@
       },
       {
         id: 'cal-nov-10',
+        isoDate: '2026-11-10',
+        fullDateLabel: 'November 10, 2026',
         day: 'Nov 10',
         dayNum: 10,
         impact: 'DONT_TRADE',
@@ -4542,6 +4778,8 @@
       },
       {
         id: 'cal-nov-11',
+        isoDate: '2026-11-11',
+        fullDateLabel: 'November 11, 2026',
         day: 'Nov 11',
         dayNum: 11,
         impact: 'RISKY',
@@ -4551,6 +4789,8 @@
       },
       {
         id: 'cal-nov-12',
+        isoDate: '2026-11-12',
+        fullDateLabel: 'November 12, 2026',
         day: 'Nov 12',
         dayNum: 12,
         impact: 'TRADABLE',
@@ -4560,6 +4800,8 @@
       },
       {
         id: 'cal-nov-13',
+        isoDate: '2026-11-13',
+        fullDateLabel: 'November 13, 2026',
         day: 'Nov 13',
         dayNum: 13,
         impact: 'DONT_TRADE',
@@ -4569,6 +4811,8 @@
       },
       {
         id: 'cal-nov-16',
+        isoDate: '2026-11-16',
+        fullDateLabel: 'November 16, 2026',
         day: 'Nov 16',
         dayNum: 16,
         impact: 'TRADABLE',
@@ -4578,6 +4822,8 @@
       },
       {
         id: 'cal-nov-17',
+        isoDate: '2026-11-17',
+        fullDateLabel: 'November 17, 2026',
         day: 'Nov 17',
         dayNum: 17,
         impact: 'RISKY',
@@ -4587,6 +4833,8 @@
       },
       {
         id: 'cal-nov-18',
+        isoDate: '2026-11-18',
+        fullDateLabel: 'November 18, 2026',
         day: 'Nov 18',
         dayNum: 18,
         impact: 'TRADABLE',
@@ -4596,6 +4844,8 @@
       },
       {
         id: 'cal-nov-19',
+        isoDate: '2026-11-19',
+        fullDateLabel: 'November 19, 2026',
         day: 'Nov 19',
         dayNum: 19,
         impact: 'TRADABLE',
@@ -4605,6 +4855,8 @@
       },
       {
         id: 'cal-nov-20',
+        isoDate: '2026-11-20',
+        fullDateLabel: 'November 20, 2026',
         day: 'Nov 20',
         dayNum: 20,
         impact: 'TRADABLE',
@@ -4614,6 +4866,8 @@
       },
       {
         id: 'cal-nov-23',
+        isoDate: '2026-11-23',
+        fullDateLabel: 'November 23, 2026',
         day: 'Nov 23',
         dayNum: 23,
         impact: 'TRADABLE',
@@ -4623,6 +4877,8 @@
       },
       {
         id: 'cal-nov-24',
+        isoDate: '2026-11-24',
+        fullDateLabel: 'November 24, 2026',
         day: 'Nov 24',
         dayNum: 24,
         impact: 'TRADABLE',
@@ -4632,6 +4888,8 @@
       },
       {
         id: 'cal-nov-25',
+        isoDate: '2026-11-25',
+        fullDateLabel: 'November 25, 2026',
         day: 'Nov 25',
         dayNum: 25,
         impact: 'DONT_TRADE',
@@ -4641,6 +4899,8 @@
       },
       {
         id: 'cal-nov-26',
+        isoDate: '2026-11-26',
+        fullDateLabel: 'November 26, 2026',
         day: 'Nov 26',
         dayNum: 26,
         impact: 'DONT_TRADE',
@@ -4650,6 +4910,8 @@
       },
       {
         id: 'cal-nov-27',
+        isoDate: '2026-11-27',
+        fullDateLabel: 'November 27, 2026',
         day: 'Nov 27',
         dayNum: 27,
         impact: 'RISKY',
@@ -4659,8 +4921,292 @@
       }
     ];
 
+    // DECEMBER 2026 – JAN 1, 2027 USD RED-FOLDER RISK CALENDAR DATA (25 TRADING DAYS: 13 TRADABLE, 8 RISKY, 4 DONT TRADE)
+    const DECEMBER_CALENDAR_EVENTS = [
+      {
+        id: 'cal-dec-nov30',
+        isoDate: '2026-11-30',
+        fullDateLabel: 'November 30, 2026',
+        day: 'Nov 30',
+        dayNum: 30,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '10:45 PM Chicago PMI (Low-impact yellow folder)',
+        directiveNote: 'Clean 9:30 PM session. Maintain standard 1:3 RRR.'
+      },
+      {
+        id: 'cal-dec-01',
+        isoDate: '2026-12-01',
+        fullDateLabel: 'December 01, 2026',
+        day: 'Dec 01',
+        dayNum: 1,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '10:45 PM Final Mfg PMI, 11:00 PM ISM Mfg PMI & JOLTS Job Openings',
+        directiveNote: 'Standard 9:30 PM entry. Maintain 1:3 RRR.'
+      },
+      {
+        id: 'cal-dec-02',
+        isoDate: '2026-12-02',
+        fullDateLabel: 'December 02, 2026',
+        day: 'Dec 02',
+        dayNum: 2,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '9:15 PM ADP Non-Farm Employment Change, 11:30 PM Crude Oil Inventories',
+        directiveNote: 'Pre-open release clears early. Clean 9:30 PM session.'
+      },
+      {
+        id: 'cal-dec-03',
+        isoDate: '2026-12-03',
+        fullDateLabel: 'December 03, 2026',
+        day: 'Dec 03',
+        dayNum: 3,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '9:30 PM Unemployment Claims, 11:00 PM ISM Services PMI',
+        directiveNote: 'Standard weekly release. Normal RJS execution.'
+      },
+      {
+        id: 'cal-dec-04',
+        isoDate: '2026-12-04',
+        fullDateLabel: 'December 04, 2026',
+        day: 'Dec 04',
+        dayNum: 4,
+        impact: 'DONT_TRADE',
+        statusLabel: 'DONT TRADE',
+        events: '9:30 PM Non-Farm Payrolls, Unemployment Rate & Avg Hourly Earnings (3 Red USD Folders)',
+        directiveNote: 'STAND DOWN. 3 Red USD Folders colliding at 9:30 PM NY Open.'
+      },
+      {
+        id: 'cal-dec-07',
+        isoDate: '2026-12-07',
+        fullDateLabel: 'December 07, 2026',
+        day: 'Dec 07',
+        dayNum: 7,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: 'No Major US Data',
+        directiveNote: 'Pristine conditions. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-08',
+        isoDate: '2026-12-08',
+        fullDateLabel: 'December 08, 2026',
+        day: 'Dec 08',
+        dayNum: 8,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '7:00 PM NFIB Small Business Index, 9:15 PM ADP Weekly Employment, 9:30 PM Trade Balance',
+        directiveNote: 'Low-impact USD data. Normal 9:30 PM session.'
+      },
+      {
+        id: 'cal-dec-09',
+        isoDate: '2026-12-09',
+        fullDateLabel: 'December 09, 2026',
+        day: 'Dec 09',
+        dayNum: 9,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '11:00 PM Existing Home Sales + 3:00 AM FOMC Rate/Projections/Statement/Press Conf (4 Red USD Folders)',
+        directiveNote: 'Close all positions before 3:00 AM — 4 Red USD Folders scheduled at 3:00 AM. Half risk (0.5R).'
+      },
+      {
+        id: 'cal-dec-10',
+        isoDate: '2026-12-10',
+        fullDateLabel: 'December 10, 2026',
+        day: 'Dec 10',
+        dayNum: 10,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '9:30 PM Core CPI m/m, Core CPI y/y, CPI m/m & CPI y/y (4 Red USD Folders)',
+        directiveNote: 'Trade only after 9:30 PM Red Folders clear; watch for 10:30 PM DST aftershock and wait for the correction first before assuming a trend. Half risk (0.5R).'
+      },
+      {
+        id: 'cal-dec-11',
+        isoDate: '2026-12-11',
+        fullDateLabel: 'December 11, 2026',
+        day: 'Dec 11',
+        dayNum: 11,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: 'No Major US Session Data (2:01 AM 30-y Bond Auction & 3:00 AM Federal Budget clear overnight)',
+        directiveNote: 'Clean Friday NY Open. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-14',
+        isoDate: '2026-12-14',
+        fullDateLabel: 'December 14, 2026',
+        day: 'Dec 14',
+        dayNum: 14,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: 'No Major US Data (9:30 PM CAD CPI only)',
+        directiveNote: 'Pristine USD conditions. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-15',
+        isoDate: '2026-12-15',
+        fullDateLabel: 'December 15, 2026',
+        day: 'Dec 15',
+        dayNum: 15,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '9:30 PM Core PPI m/m & PPI m/m (2 Red USD Folders)',
+        directiveNote: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).'
+      },
+      {
+        id: 'cal-dec-16',
+        isoDate: '2026-12-16',
+        fullDateLabel: 'December 16, 2026',
+        day: 'Dec 16',
+        dayNum: 16,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '9:30 PM Core Retail Sales m/m & Retail Sales m/m (2 Red USD Folders)',
+        directiveNote: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).'
+      },
+      {
+        id: 'cal-dec-17',
+        isoDate: '2026-12-17',
+        fullDateLabel: 'December 17, 2026',
+        day: 'Dec 17',
+        dayNum: 17,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '9:30 PM Philly Fed Mfg Index, Unemployment Claims & Building Permits; 11:00 PM Pending Home Sales',
+        directiveNote: 'Medium-impact USD data. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-18',
+        isoDate: '2026-12-18',
+        fullDateLabel: 'December 18, 2026',
+        day: 'Dec 18',
+        dayNum: 18,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '11:00 PM Revised UoM Consumer Sentiment & Inflation Expectations',
+        directiveNote: 'Late-session sentiment print. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-21',
+        isoDate: '2026-12-21',
+        fullDateLabel: 'December 21, 2026',
+        day: 'Dec 21',
+        dayNum: 21,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: 'No Major US Data',
+        directiveNote: 'Pristine conditions. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-22',
+        isoDate: '2026-12-22',
+        fullDateLabel: 'December 22, 2026',
+        day: 'Dec 22',
+        dayNum: 22,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '9:15 PM ADP Weekly Employment Change, 11:00 PM CB Consumer Confidence',
+        directiveNote: 'Low/medium USD releases. Normal 9:30 PM session.'
+      },
+      {
+        id: 'cal-dec-23',
+        isoDate: '2026-12-23',
+        fullDateLabel: 'December 23, 2026',
+        day: 'Dec 23',
+        dayNum: 23,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '9:30 PM Core PCE Price Index m/m & Final GDP q/q (2 Red USD Folders)',
+        directiveNote: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).'
+      },
+      {
+        id: 'cal-dec-24',
+        isoDate: '2026-12-24',
+        fullDateLabel: 'December 24, 2026',
+        day: 'Dec 24',
+        dayNum: 24,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '9:30 PM Unemployment Claims (Christmas Eve early close / thin institutional liquidity)',
+        directiveNote: 'Holiday liquidity drain. Half risk & fast 1:1 BE lock.'
+      },
+      {
+        id: 'cal-dec-25',
+        isoDate: '2026-12-25',
+        fullDateLabel: 'December 25, 2026',
+        day: 'Dec 25',
+        dayNum: 25,
+        impact: 'DONT_TRADE',
+        statusLabel: 'DONT TRADE',
+        events: 'All Day USD Bank Holiday (Christmas Day — US Markets Closed)',
+        directiveNote: 'STAND DOWN. Markets closed. Go to sleep.'
+      },
+      {
+        id: 'cal-dec-28',
+        isoDate: '2026-12-28',
+        fullDateLabel: 'December 28, 2026',
+        day: 'Dec 28',
+        dayNum: 28,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '9:30 PM Goods Trade Balance & Prelim Wholesale Inventories (Year-end thin holiday volume)',
+        directiveNote: 'Post-holiday thin volume. Half risk & fast 1:1 BE lock.'
+      },
+      {
+        id: 'cal-dec-29',
+        isoDate: '2026-12-29',
+        fullDateLabel: 'December 29, 2026',
+        day: 'Dec 29',
+        dayNum: 29,
+        impact: 'TRADABLE',
+        statusLabel: 'TRADABLE (1R)',
+        events: '10:00 PM HPI m/m & S&P/CS Composite-20 HPI y/y',
+        directiveNote: 'Low-impact housing data. Standard 1:3 protocol.'
+      },
+      {
+        id: 'cal-dec-30',
+        isoDate: '2026-12-30',
+        fullDateLabel: 'December 30, 2026',
+        day: 'Dec 30',
+        dayNum: 30,
+        impact: 'RISKY',
+        statusLabel: 'RISKY (0.5R)',
+        events: '10:45 PM Chicago PMI, 11:30 PM Crude Oil Inventories + 3:00 AM FOMC Meeting Minutes (1 Red USD Folder)',
+        directiveNote: 'Close all positions before 3:00 AM — 1 Red USD Folder (FOMC Minutes) at 3:00 AM. Half risk (0.5R).'
+      },
+      {
+        id: 'cal-dec-31',
+        isoDate: '2026-12-31',
+        fullDateLabel: 'December 31, 2026',
+        day: 'Dec 31',
+        dayNum: 31,
+        impact: 'DONT_TRADE',
+        statusLabel: 'DONT TRADE',
+        events: "9:30 PM Unemployment Claims (New Year's Eve year-end institutional rebalancing & thin liquidity)",
+        directiveNote: 'STAND DOWN. Year-end rebalancing & thin liquidity.'
+      },
+      {
+        id: 'cal-jan-01',
+        isoDate: '2027-01-01',
+        fullDateLabel: 'January 01, 2027',
+        day: 'Jan 01',
+        dayNum: 1,
+        impact: 'DONT_TRADE',
+        statusLabel: 'DONT TRADE',
+        events: "All Day USD Bank Holiday (New Year's Day — US Markets Closed)",
+        directiveNote: 'STAND DOWN. Markets closed. Happy New Year!'
+      }
+    ];
+
+    let currentCalendarMonth = 'dec2026'; // Default active view
     let currentCalendarFilter = 'ALL';
-    let selectedCalendarDayNum = null; // null means auto-project Today
+    let selectedCalendarIsoDate = null; // null means auto-project Today
+
+    function getActiveCalendarEvents() {
+      return currentCalendarMonth === 'dec2026' ? DECEMBER_CALENDAR_EVENTS : NOVEMBER_CALENDAR_EVENTS;
+    }
 
     function getManilaToday() {
       try {
@@ -4673,45 +5219,80 @@
           weekday: 'short'
         });
         const parts = formatter.formatToParts(now);
-        const m = parseInt(parts.find(p => p.type === 'month')?.value || '11', 10) - 1; // 10 = Nov
-        const d = parseInt(parts.find(p => p.type === 'day')?.value || '11', 10);
-        const dayName = parts.find(p => p.type === 'weekday')?.value || 'Wed';
+        const y = parseInt(parts.find(p => p.type === 'year')?.value || '2026', 10);
+        const m = parseInt(parts.find(p => p.type === 'month')?.value || '11', 10) - 1;
+        const d = parseInt(parts.find(p => p.type === 'day')?.value || '30', 10);
+        const dayName = parts.find(p => p.type === 'weekday')?.value || 'Mon';
         const isWknd = dayName === 'Sat' || dayName === 'Sun';
-        return { month: m, day: d, isWeekend: isWknd, fullDate: now };
+        const isoDate = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        return { year: y, month: m, day: d, isWeekend: isWknd, fullDate: now, isoDate };
       } catch (e) {
         const now = new Date();
-        return { month: now.getMonth(), day: now.getDate(), isWeekend: now.getDay() === 0 || now.getDay() === 6, fullDate: now };
+        const y = now.getFullYear();
+        const m = now.getMonth();
+        const d = now.getDate();
+        const isoDate = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        return { year: y, month: m, day: d, isWeekend: now.getDay() === 0 || now.getDay() === 6, fullDate: now, isoDate };
       }
     }
 
-    function getRelativeTimeBadge(dayNum, currentDay) {
-      const diff = dayNum - currentDay;
+    function diffCalendarDays(targetIso, referenceIso) {
+      const [ty, tm, td] = targetIso.split('-').map(Number);
+      const [ry, rm, rd] = referenceIso.split('-').map(Number);
+      const targetUtc = Date.UTC(ty, tm - 1, td);
+      const refUtc = Date.UTC(ry, rm - 1, rd);
+      return Math.round((targetUtc - refUtc) / 86400000);
+    }
+
+    function getRelativeTimeBadge(targetIso, referenceIso, impact) {
+      const diff = diffCalendarDays(targetIso, referenceIso);
       if (diff === 0) {
+        if (impact === 'TRADABLE') {
+          return {
+            relType: "today",
+            text: "TODAY",
+            dotClass: "bg-emerald-400 animate-ping",
+            badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.25)] animate-pulse"
+          };
+        }
+        if (impact === 'DONT_TRADE') {
+          return {
+            relType: "today",
+            text: "TODAY",
+            dotClass: "bg-rose-400 animate-ping",
+            badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/50 shadow-[0_0_10px_rgba(244,63,94,0.25)] animate-pulse"
+          };
+        }
         return {
+          relType: "today",
           text: "TODAY",
           dotClass: "bg-amber-400 animate-ping",
           badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_10px_rgba(245,158,11,0.25)] animate-pulse"
         };
       } else if (diff === 1) {
         return {
+          relType: "future",
           text: "TOMORROW / 1 DAY FROM NOW",
           dotClass: "bg-sky-400",
           badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm"
         };
       } else if (diff > 1) {
         return {
+          relType: "future",
           text: `${diff} DAYS FROM NOW`,
           dotClass: "bg-sky-400",
           badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm"
         };
       } else if (diff === -1) {
         return {
+          relType: "past",
           text: "1 DAY AGO",
           dotClass: "bg-slate-400",
           badgeClass: "bg-slate-800/80 text-slate-300 border-slate-700 shadow-sm"
         };
       } else {
         return {
+          relType: "past",
           text: `${Math.abs(diff)} DAYS AGO`,
           dotClass: "bg-slate-400",
           badgeClass: "bg-slate-800/80 text-slate-300 border-slate-700 shadow-sm"
@@ -4719,15 +5300,72 @@
       }
     }
 
-    function inspectCalendarDay(dayNum) {
-      selectedCalendarDayNum = dayNum;
+    function updateCalendarMonthTabsAndStats() {
+      const events = getActiveCalendarEvents();
+      const tradableCount = events.filter(e => e.impact === 'TRADABLE').length;
+      const riskyCount = events.filter(e => e.impact === 'RISKY').length;
+      const dontCount = events.filter(e => e.impact === 'DONT_TRADE').length;
+
+      const decBtn = document.getElementById('calMonthBtn-dec2026');
+      const novBtn = document.getElementById('calMonthBtn-nov2026');
+      if (decBtn) {
+        decBtn.className = currentCalendarMonth === 'dec2026'
+          ? 'px-2.5 py-1 rounded font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 transition-colors cursor-pointer'
+          : 'px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer';
+      }
+      if (novBtn) {
+        novBtn.className = currentCalendarMonth === 'nov2026'
+          ? 'px-2.5 py-1 rounded font-semibold bg-slate-800 text-white border border-slate-600/60 transition-colors cursor-pointer'
+          : 'px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white border border-transparent transition-colors cursor-pointer';
+      }
+
+      const btnAll = document.getElementById('calFilterBtn-ALL');
+      const btnTrad = document.getElementById('calFilterBtn-TRADABLE');
+      const btnRisk = document.getElementById('calFilterBtn-RISKY');
+      const btnDont = document.getElementById('calFilterBtn-DONT_TRADE');
+      if (btnAll) btnAll.textContent = `ALL (${events.length})`;
+      if (btnTrad) btnTrad.textContent = `TRADABLE (${tradableCount})`;
+      if (btnRisk) btnRisk.textContent = `RISKY (${riskyCount})`;
+      if (btnDont) btnDont.textContent = `DONT TRADE (${dontCount})`;
+
+      const legTrad = document.getElementById('calLegendCount-TRADABLE');
+      const legRisk = document.getElementById('calLegendCount-RISKY');
+      const legDont = document.getElementById('calLegendCount-DONT_TRADE');
+      if (legTrad) legTrad.textContent = `${tradableCount} Days`;
+      if (legRisk) legRisk.textContent = `${riskyCount} Days`;
+      if (legDont) legDont.textContent = `${dontCount} Days`;
+
+      const filterStyles = {
+        ALL: 'text-slate-400 hover:text-white',
+        TRADABLE: 'text-emerald-400 hover:text-emerald-300',
+        RISKY: 'text-amber-400 hover:text-amber-300',
+        DONT_TRADE: 'text-rose-400 hover:text-rose-300'
+      };
+      ['ALL', 'TRADABLE', 'RISKY', 'DONT_TRADE'].forEach(f => {
+        const btn = document.getElementById(`calFilterBtn-${f}`);
+        if (!btn) return;
+        btn.className = f === currentCalendarFilter
+          ? 'px-2.5 py-1 rounded font-semibold bg-slate-800 text-white transition-colors cursor-pointer'
+          : `px-2.5 py-1 rounded font-semibold ${filterStyles[f]} transition-colors cursor-pointer`;
+      });
+    }
+
+    function switchCalendarMonth(monthKey) {
+      currentCalendarMonth = monthKey === 'nov2026' ? 'nov2026' : 'dec2026';
+      selectedCalendarIsoDate = null;
+      renderCalendar();
+      playTone(currentCalendarMonth === 'dec2026' ? 500 : 460, 'sine', 0.03);
+    }
+
+    function inspectCalendarDay(isoDate) {
+      selectedCalendarIsoDate = isoDate;
       renderCalendar();
       playTone(520, 'sine', 0.03);
     }
 
     function resetCalendarToToday(e) {
       if (e) e.stopPropagation();
-      selectedCalendarDayNum = null;
+      selectedCalendarIsoDate = null;
       renderCalendar();
       playTone(600, 'sine', 0.04);
     }
@@ -4737,21 +5375,22 @@
       if (!banner) return;
 
       const today = getManilaToday();
-      const currentMonth = today.month; // 10 = November
-      const currentDay = today.day;
+      const todayIso = today.isoDate;
       const isWeekend = today.isWeekend;
+      const events = getActiveCalendarEvents();
 
       const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-      const formattedTodayDateString = `${monthNames[currentMonth]} ${currentDay.toString().padStart(2, '0')}, ${today.fullDate.getFullYear()}`;
+      const shortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      const formattedTodayDateString = `${monthNames[today.month]} ${today.day.toString().padStart(2, '0')}, ${today.year}`;
+      const todayShortLabel = `${shortMonths[today.month]} ${today.day.toString().padStart(2, '0')}`;
 
-      // Check if user is inspecting a specific day or viewing today
-      const activeProjectedDay = selectedCalendarDayNum !== null ? selectedCalendarDayNum : currentDay;
-      const matched = NOVEMBER_CALENDAR_EVENTS.find(ev => ev.dayNum === activeProjectedDay);
+      const activeProjectedIso = selectedCalendarIsoDate !== null ? selectedCalendarIsoDate : todayIso;
+      const matched = events.find(ev => ev.isoDate === activeProjectedIso);
+      const todayInActiveSchedule = events.some(ev => ev.isoDate === todayIso);
 
       if (matched) {
-        const isProjectingToday = (currentMonth === 10 && matched.dayNum === currentDay);
-        const formattedDate = `November ${matched.dayNum.toString().padStart(2, '0')}, ${today.fullDate.getFullYear()}`;
-        const relBadge = getRelativeTimeBadge(matched.dayNum, currentDay);
+        const isProjectingToday = matched.isoDate === todayIso;
+        const relBadge = getRelativeTimeBadge(matched.isoDate, todayIso, matched.impact);
 
         let bannerTheme = '';
         let badgeStyle = '';
@@ -4779,50 +5418,80 @@
           noteColor = 'text-rose-300';
         }
 
-        banner.className = `mb-4 rounded-xl p-4 border ${bannerTheme} transition-all duration-300 relative cursor-pointer select-none group`;
+        banner.className = `cal-spotlight-banner mb-4 rounded-xl p-4 border ${bannerTheme} transition-all duration-300 relative cursor-pointer select-none group`;
+        banner.setAttribute('data-cal-impact', matched.impact);
         banner.onclick = (e) => resetCalendarToToday(e);
-        banner.title = "Click banner to reset to Today's Directive (Nov 11)";
+        banner.title = "Click banner to reset to Today's Directive";
 
-        const resetBtnHtml = !isProjectingToday 
-          ? `<button onclick="resetCalendarToToday(event)" class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer flex items-center gap-1.5 shadow-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>RESET TO TODAY (NOV ${currentDay.toString().padStart(2, '0')})</button>`
+        const resetBtnLabel = todayInActiveSchedule ? `RESET TO TODAY (${todayShortLabel})` : 'CLEAR SELECTION';
+        const resetBtnHtml = !isProjectingToday
+          ? `<button type="button" onclick="resetCalendarToToday(event)" class="cal-spotlight-reset-btn text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer flex items-center gap-1.5 shadow-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${resetBtnLabel}</button>`
           : '';
 
         banner.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-hairline">
+          <div class="cal-spotlight-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-hairline">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="w-2.5 h-2.5 rounded-full ${dotColor} tactical-pulse"></span>
-              <span class="text-xs font-mono uppercase font-bold tracking-wider text-white">
-                ${matched.day.toUpperCase()} (${formattedDate.toUpperCase()})
+              <span class="cal-spotlight-title text-xs font-mono uppercase font-bold tracking-wider text-white">
+                ${matched.day.toUpperCase()} (${matched.fullDateLabel.toUpperCase()})
               </span>
-              <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 ${relBadge.badgeClass}">
+              <span data-rel-type="${relBadge.relType}" data-cal-impact="${matched.impact}" class="cal-rel-badge text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 ${relBadge.badgeClass}">
                 <span class="w-1.5 h-1.5 rounded-full ${relBadge.dotClass}"></span>
                 ● ${relBadge.text}
               </span>
             </div>
             <div class="flex items-center gap-2">
               ${resetBtnHtml}
-              <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${badgeStyle}">
+              <span class="cal-spotlight-status-pill text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${badgeStyle}">
                 ${badgeText}
               </span>
             </div>
           </div>
           <div class="pt-2.5 space-y-1.5 text-xs font-mono">
             <div class="text-slate-300 flex items-start gap-2">
-              <span class="text-slate-400 font-bold shrink-0">EVENTS:</span>
-              <span class="text-slate-200">${matched.events}</span>
+              <span class="cal-spotlight-events-label text-slate-400 font-bold shrink-0">EVENTS:</span>
+              <span class="cal-spotlight-events text-slate-200">${matched.events}</span>
             </div>
             <div class="text-slate-300 flex items-start gap-2">
-              <strong class="font-bold text-white shrink-0">NOTE:</strong>
-              <span class="${noteColor} font-semibold">${matched.directiveNote}</span>
+              <strong class="cal-spotlight-note-label font-bold text-white shrink-0">NOTE:</strong>
+              <span class="cal-spotlight-note ${noteColor} font-semibold">${matched.directiveNote}</span>
             </div>
           </div>
         `;
         return;
       }
 
-      // 1. Weekend check
+      if (currentCalendarMonth === 'nov2026') {
+        banner.className = "cal-spotlight-banner mb-4 rounded-xl p-4 border border-slate-700/60 bg-[#0a0d15] shadow-md transition-all duration-300 cursor-pointer";
+        banner.setAttribute('data-cal-impact', 'NEUTRAL');
+        banner.onclick = () => switchCalendarMonth('dec2026');
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              <span class="text-xs font-mono uppercase font-bold tracking-wider text-white">
+                NOVEMBER 2026 (ARCHIVED SCHEDULE)
+              </span>
+            </div>
+            <div>
+              <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-full border bg-slate-800 border-slate-700 text-slate-300">
+                ARCHIVED — CLICK ANY DAY OR RETURN TO DEC 2026
+              </span>
+            </div>
+          </div>
+          <div class="pt-2.5 space-y-1.5 text-xs font-mono">
+            <div class="text-slate-300 flex items-start gap-2">
+              <strong class="font-bold text-white shrink-0">NOTE:</strong>
+              <span class="text-slate-300">Viewing archived November 2026 desk schedule. Click a card below to inspect or click here to jump back to active December 2026.</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       if (isWeekend) {
-        banner.className = "mb-4 rounded-xl p-4 border border-slate-700/60 bg-gradient-to-r from-slate-900/80 via-[#0e131d] to-[#0a0d15] shadow-lg transition-all duration-300 cursor-pointer";
+        banner.className = "cal-spotlight-banner mb-4 rounded-xl p-4 border border-slate-700/60 bg-gradient-to-r from-slate-900/80 via-[#0e131d] to-[#0a0d15] shadow-lg transition-all duration-300 cursor-pointer";
+        banner.setAttribute('data-cal-impact', 'NEUTRAL');
         banner.onclick = (e) => resetCalendarToToday(e);
         banner.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
@@ -4855,36 +5524,34 @@
         return;
       }
 
-      // 2. Outside November check
-      if (currentMonth !== 10) {
-        banner.className = "mb-4 rounded-xl p-4 border border-slate-700/60 bg-[#0a0d15] shadow-md transition-all duration-300 cursor-pointer";
-        banner.onclick = (e) => resetCalendarToToday(e);
-        banner.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-              <span class="text-xs font-mono uppercase font-bold tracking-wider text-white">
-                ${formattedTodayDateString.toUpperCase()}
-              </span>
-            </div>
-            <div>
-              <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-full border bg-slate-800 border-slate-700 text-slate-300">
-                STANDBY
-              </span>
-            </div>
+      banner.className = "cal-spotlight-banner mb-4 rounded-xl p-4 border border-slate-700/60 bg-[#0a0d15] shadow-md transition-all duration-300 cursor-pointer";
+      banner.setAttribute('data-cal-impact', 'NEUTRAL');
+      banner.onclick = (e) => resetCalendarToToday(e);
+      banner.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span class="text-xs font-mono uppercase font-bold tracking-wider text-white">
+              ${formattedTodayDateString.toUpperCase()}
+            </span>
           </div>
-          <div class="pt-2.5 space-y-1.5 text-xs font-mono">
-            <div class="text-slate-300 flex items-start gap-2">
-              <strong class="font-bold text-white shrink-0">NOTE:</strong>
-              <span class="text-slate-300">STANDBY — Follow standard desk risk protocols.</span>
-            </div>
+          <div>
+            <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-full border bg-slate-800 border-slate-700 text-slate-300">
+              STANDBY
+            </span>
           </div>
-        `;
-        return;
-      }
+        </div>
+        <div class="pt-2.5 space-y-1.5 text-xs font-mono">
+          <div class="text-slate-300 flex items-start gap-2">
+            <strong class="font-bold text-white shrink-0">NOTE:</strong>
+            <span class="text-slate-300">STANDBY — Follow standard desk risk protocols.</span>
+          </div>
+        </div>
+      `;
     }
 
     function renderCalendar() {
+      updateCalendarMonthTabsAndStats();
       updateActiveDirectiveBanner();
 
       const container = document.getElementById('calendarEventsContainer');
@@ -4892,80 +5559,95 @@
       container.innerHTML = '';
 
       const today = getManilaToday();
-      const isNovember = today.month === 10;
-      const currentDay = today.day;
-      const activeProjectedDay = selectedCalendarDayNum !== null ? selectedCalendarDayNum : currentDay;
+      const todayIso = today.isoDate;
+      const activeProjectedIso = selectedCalendarIsoDate !== null ? selectedCalendarIsoDate : todayIso;
+      const events = getActiveCalendarEvents();
 
-      const filtered = NOVEMBER_CALENDAR_EVENTS.filter(item => {
+      const filtered = events.filter(item => {
         if (currentCalendarFilter === 'ALL') return true;
         return item.impact === currentCalendarFilter;
       });
 
       filtered.forEach(ev => {
-        const isToday = isNovember && ev.dayNum === currentDay;
-        const isPast = isNovember && ev.dayNum < currentDay;
-        const isFuture = !isNovember || ev.dayNum > currentDay;
-        const isSelected = ev.dayNum === activeProjectedDay;
-        const relBadge = getRelativeTimeBadge(ev.dayNum, currentDay);
+        const isToday = ev.isoDate === todayIso;
+        const isPast = diffCalendarDays(ev.isoDate, todayIso) < 0;
+        const isSelected = ev.isoDate === activeProjectedIso && !isToday;
+        const isHighlightedCard = isSelected || isToday;
+        const relBadge = getRelativeTimeBadge(ev.isoDate, todayIso, ev.impact);
 
         let badgeColor = '';
         let badgeText = '';
         let noteTextColor = 'text-slate-300';
         let cardContainerClasses = '';
+        let todayCardTheme = '';
+        let todayDayPillClass = '';
+        let todayNoteDividerClass = '';
+        let todayNoteTextClass = '';
 
         if (ev.impact === 'TRADABLE') {
           badgeColor = 'bg-emerald-950/80 border-emerald-500/30 text-emerald-300';
           badgeText = 'TRADABLE (1R)';
           noteTextColor = 'text-emerald-300/90';
+          todayCardTheme = 'bg-gradient-to-br from-[#0c1d18] via-[#0a1412] to-[#0a0d15] ring-2 ring-emerald-500/60 border border-emerald-500/40 shadow-[0_0_22px_rgba(16,185,129,0.28)]';
+          todayDayPillClass = 'text-emerald-300 bg-emerald-500/20 border-emerald-500/40';
+          todayNoteDividerClass = 'border-emerald-500/30';
+          todayNoteTextClass = 'text-emerald-300 font-semibold';
         } else if (ev.impact === 'RISKY') {
           badgeColor = 'bg-amber-950/80 border-amber-500/30 text-amber-300';
           badgeText = 'RISKY (0.5R)';
           noteTextColor = 'text-amber-300/90';
+          todayCardTheme = 'bg-gradient-to-br from-[#1b150b] via-[#141008] to-[#0a0d15] ring-2 ring-amber-500/80 border border-amber-500/90 shadow-[0_0_22px_rgba(245,158,11,0.35)]';
+          todayDayPillClass = 'text-amber-300 bg-amber-500/20 border-amber-500/40';
+          todayNoteDividerClass = 'border-amber-500/30';
+          todayNoteTextClass = 'text-amber-300 font-semibold';
         } else {
           badgeColor = 'bg-rose-950/80 border-rose-500/30 text-rose-300';
           badgeText = 'DONT TRADE';
           noteTextColor = 'text-rose-300/90';
+          todayCardTheme = 'bg-gradient-to-br from-[#1e0c12] via-[#15090e] to-[#0a0d15] ring-2 ring-rose-500/70 border border-rose-500/60 shadow-[0_0_22px_rgba(244,63,94,0.32)]';
+          todayDayPillClass = 'text-rose-300 bg-rose-500/20 border-rose-500/40';
+          todayNoteDividerClass = 'border-rose-500/30';
+          todayNoteTextClass = 'text-rose-300 font-semibold';
         }
 
-        // Forex Factory-Style Visual Hierarchy (Past vs Current vs Future Cards)
-        if (isSelected) {
-          cardContainerClasses = 'p-3.5 rounded-xl bg-[#111622] ring-2 ring-white/60 border-white/70 shadow-[0_0_20px_rgba(255,255,255,0.25)] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative';
-        } else if (isToday) {
-          cardContainerClasses = 'p-3.5 rounded-xl bg-gradient-to-br from-[#1b150b] via-[#141008] to-[#0a0d15] ring-2 ring-amber-500/80 border-amber-500/90 shadow-[0_0_22px_rgba(245,158,11,0.35)] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative';
+        if (isToday) {
+          cardContainerClasses = `cal-day-card p-3.5 rounded-xl ${todayCardTheme} opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative`;
+        } else if (isSelected) {
+          cardContainerClasses = 'cal-day-card p-3.5 rounded-xl bg-[#111622] ring-2 ring-white/60 border-white/70 shadow-[0_0_20px_rgba(255,255,255,0.25)] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative';
         } else if (isPast) {
-          cardContainerClasses = 'p-3 rounded-xl bg-[#090b10] border border-slate-800/60 opacity-50 hover:opacity-100 transition duration-200 cursor-pointer select-none flex flex-col justify-between';
+          cardContainerClasses = 'cal-day-card p-3 rounded-xl bg-[#090b10] border border-slate-800/60 opacity-50 hover:opacity-100 transition duration-200 cursor-pointer select-none flex flex-col justify-between';
         } else {
-          // Future days
-          cardContainerClasses = 'p-3 rounded-xl bg-[#0a0d15] border border-hairline hover:border-white/30 hover:bg-[#0f1422] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between';
+          cardContainerClasses = 'cal-day-card p-3 rounded-xl bg-[#0a0d15] border border-hairline hover:border-white/30 hover:bg-[#0f1422] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between';
         }
 
-        // Badges & text styling based on Forex Factory state
-        let dayPillHtml = `<span class="font-mono text-xs font-bold text-white px-2 py-0.5 rounded bg-[#131926] border border-hairline">${ev.day}</span>`;
-        let eventsTextHtml = `<div class="text-xs text-slate-200 font-medium leading-relaxed">${ev.events}</div>`;
-        let noteHtml = `<div class="mt-2.5 pt-2 border-t border-slate-800/80 text-[11px] text-slate-300 flex items-start gap-1.5"><strong class="font-bold text-white shrink-0">NOTE:</strong><span class="${noteTextColor}">${ev.directiveNote}</span></div>`;
+        let dayPillHtml = `<span class="cal-day-pill font-mono text-xs font-bold text-white px-2 py-0.5 rounded bg-[#131926] border border-hairline">${ev.day}</span>`;
+        let eventsTextHtml = `<div class="cal-day-events text-xs text-slate-200 font-medium leading-relaxed">${ev.events}</div>`;
+        let noteHtml = `<div class="cal-day-note-row mt-2.5 pt-2 border-t border-slate-800/80 text-[11px] text-slate-300 flex items-start gap-1.5"><strong class="font-bold text-white shrink-0">NOTE:</strong><span class="cal-day-note-text ${noteTextColor}">${ev.directiveNote}</span></div>`;
 
-        if (isPast && !isSelected) {
-          dayPillHtml = `<span class="font-mono text-xs font-bold text-slate-400 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">${ev.day}</span>`;
+        if (isPast && !isSelected && !isToday) {
+          dayPillHtml = `<span class="cal-day-pill font-mono text-xs font-bold text-slate-400 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">${ev.day}</span>`;
           badgeColor = 'bg-slate-900/90 border-slate-800 text-slate-400';
-          eventsTextHtml = `<div class="text-xs text-slate-400 font-medium leading-relaxed">${ev.events}</div>`;
-          noteHtml = `<div class="mt-2.5 pt-2 border-t border-slate-900 text-[11px] text-slate-500 flex items-start gap-1.5"><strong class="font-bold text-slate-400 shrink-0">NOTE:</strong><span class="text-slate-400">${ev.directiveNote}</span></div>`;
+          eventsTextHtml = `<div class="cal-day-events text-xs text-slate-400 font-medium leading-relaxed">${ev.events}</div>`;
+          noteHtml = `<div class="cal-day-note-row mt-2.5 pt-2 border-t border-slate-900 text-[11px] text-slate-500 flex items-start gap-1.5"><strong class="font-bold text-slate-400 shrink-0">NOTE:</strong><span class="cal-day-note-text text-slate-400">${ev.directiveNote}</span></div>`;
         } else if (isToday) {
-          dayPillHtml = `<span class="font-mono text-xs font-bold text-amber-300 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40">${ev.day}</span>`;
-          eventsTextHtml = `<div class="text-xs text-white font-semibold leading-relaxed">${ev.events}</div>`;
-          noteHtml = `<div class="mt-2.5 pt-2 border-t border-amber-500/30 text-[11px] text-slate-300 flex items-start gap-1.5"><strong class="font-bold text-white shrink-0">NOTE:</strong><span class="text-amber-300 font-semibold">${ev.directiveNote}</span></div>`;
+          dayPillHtml = `<span class="cal-day-pill font-mono text-xs font-bold px-2 py-0.5 rounded border ${todayDayPillClass}">${ev.day}</span>`;
+          eventsTextHtml = `<div class="cal-day-events text-xs text-white font-semibold leading-relaxed">${ev.events}</div>`;
+          noteHtml = `<div class="cal-day-note-row mt-2.5 pt-2 border-t ${todayNoteDividerClass} text-[11px] text-slate-300 flex items-start gap-1.5"><strong class="font-bold text-white shrink-0">NOTE:</strong><span class="cal-day-note-text ${todayNoteTextClass}">${ev.directiveNote}</span></div>`;
         }
 
         const todayPillHtml = isToday 
-          ? `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/60 flex items-center gap-1 shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping inline-block"></span>● TODAY</span>`
+          ? `<span data-rel-type="today" data-cal-impact="${ev.impact}" class="cal-rel-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 shadow-sm ${relBadge.badgeClass}"><span class="w-1.5 h-1.5 rounded-full ${relBadge.dotClass} inline-block"></span>● TODAY</span>`
           : '';
 
         const selectedPillHtml = (isSelected && !isToday)
-          ? `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${relBadge.badgeClass} flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full ${relBadge.dotClass} inline-block"></span>● ${relBadge.text}</span>`
+          ? `<span data-rel-type="${relBadge.relType}" data-cal-impact="${ev.impact}" class="cal-rel-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${relBadge.badgeClass} flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full ${relBadge.dotClass} inline-block"></span>● ${relBadge.text}</span>`
           : '';
 
         const div = document.createElement('div');
         div.className = cardContainerClasses;
-        div.onclick = () => inspectCalendarDay(ev.dayNum);
+        div.setAttribute('data-cal-impact', ev.impact);
+        div.setAttribute('data-cal-highlight', isHighlightedCard ? 'true' : 'false');
+        div.onclick = () => inspectCalendarDay(ev.isoDate);
         div.title = `Click to inspect directive for ${ev.day}`;
         div.innerHTML = `
           <div>
@@ -4975,7 +5657,7 @@
                 ${todayPillHtml}
                 ${selectedPillHtml}
               </div>
-              <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeColor}">
+              <span class="cal-status-pill text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeColor}">
                 ${badgeText}
               </span>
             </div>
@@ -4989,15 +5671,6 @@
 
     function filterCalendar(filterType) {
       currentCalendarFilter = filterType;
-      ['ALL', 'TRADABLE', 'RISKY', 'DONT_TRADE'].forEach(f => {
-        const btn = document.getElementById(`calFilterBtn-${f}`);
-        if (!btn) return;
-        if (f === filterType) {
-          btn.className = "px-2.5 py-1 rounded font-semibold bg-slate-800 text-white transition-colors cursor-pointer";
-        } else {
-          btn.className = "px-2.5 py-1 rounded text-slate-400 hover:text-white transition-colors cursor-pointer";
-        }
-      });
       renderCalendar();
       playTone(480, 'sine', 0.03);
     }
@@ -10169,6 +10842,61 @@ ${JSON.stringify(compactRows)}`;
       sendDeskAiMessage(val);
     }
 
+    function getDeskAiCalendarContextString() {
+      const now = new Date();
+      let todayIso = '';
+      let weekday = '';
+      let timePht = '';
+      try {
+        const dateParts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Manila',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          weekday: 'long',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).formatToParts(now);
+        const y = dateParts.find((p) => p.type === 'year')?.value || '2026';
+        const m = dateParts.find((p) => p.type === 'month')?.value || '12';
+        const d = dateParts.find((p) => p.type === 'day')?.value || '01';
+        weekday = dateParts.find((p) => p.type === 'weekday')?.value || '';
+        const hr = dateParts.find((p) => p.type === 'hour')?.value || '';
+        const min = dateParts.find((p) => p.type === 'minute')?.value || '';
+        const dayPeriod = dateParts.find((p) => p.type === 'dayPeriod')?.value || '';
+        todayIso = `${y}-${m}-${d}`;
+        timePht = `${hr}:${min} ${dayPeriod}`.trim();
+      } catch {
+        todayIso = now.toISOString().slice(0, 10);
+      }
+
+      const todayEntry = DECEMBER_CALENDAR_EVENTS.find((e) => e.isoDate === todayIso);
+      const isWknd = weekday === 'Saturday' || weekday === 'Sunday';
+      const todayStatusLine = todayEntry
+        ? `TODAY'S ACTIVE CALENDAR DIRECTIVE (${todayEntry.day} / ${todayIso}): ${todayEntry.statusLabel} | Catalyst: ${todayEntry.events} | Rule: ${todayEntry.directiveNote}`
+        : isWknd
+        ? `TODAY (${todayIso}, ${weekday}): WEEKEND — US Markets Closed. No active trading session; focus on review & study.`
+        : `TODAY (${todayIso}, ${weekday}): Outside Dec 2026 schedule window; enforce standard Forex Factory Red-Folder & 9:30 PM PHT checklist.`;
+
+      const scheduleLines = DECEMBER_CALENDAR_EVENTS.map(
+        (e) => `- ${e.day} (${e.isoDate}): ${e.statusLabel} | ${e.events} | ${e.directiveNote}`
+      ).join('\n');
+
+      return `\n\nACTIVE TRADING CALENDAR & RISK ASSESSMENT (DECEMBER 2026 – JAN 1, 2027, ALL TIMES IN PHT / ASIA-MANILA):
+Current Manila Date & Time: ${todayIso} (${weekday}${timePht ? `, ${timePht} PHT` : ''})
+${todayStatusLine}
+
+When a student asks whether today or any specific date in December 2026 – Jan 1, 2027 is tradable, give the exact status (TRADABLE 1R / RISKY 0.5R / DONT TRADE), scheduled USD catalyst(s), and exact desk rule:
+- 3:00 AM FOMC Hard Cutoffs (Dec 09 & Dec 30): RISKY (0.5R) — you MUST close all open positions before 3:00 AM PHT.
+- Dec 10 CPI Rule: RISKY (0.5R) — trade only after 9:30 PM Red Folders clear; watch for the 10:30 PM DST aftershock and wait for the correction first before assuming a trend.
+- Post-9:30 PM Error & Correction Rule (Dec 15 PPI, Dec 16 Retail Sales, Dec 23 Core PCE & GDP): RISKY (0.5R) — trade only after 9:30 PM Red Folders clear and watch out for the ERROR and CORRECTION move before entering.
+- Full-Day Stand-Downs (DONT TRADE): Dec 04 (3 Red NFP Folders at 9:30 PM), Dec 25 (Christmas Day Bank Holiday), Dec 31 (NYE institutional rebalancing & thin liquidity), Jan 01 (New Year's Day Bank Holiday).
+
+Full 25-Day Schedule (13 TRADABLE, 8 RISKY, 4 DONT TRADE):
+${scheduleLines}`;
+    }
+
     async function sendDeskAiMessage(rawText) {
       const text = String(rawText || '').trim();
       if (!text || deskAiSending) return;
@@ -10198,11 +10926,20 @@ ${JSON.stringify(compactRows)}`;
           parts: [{ text: String(m.text || '').trim().slice(0, 2000) }]
         }));
 
+        const activePhase = typeof getActiveStudentPhase === 'function' ? getActiveStudentPhase() : 1;
+        const isAdminOrPhase2 = (typeof isMasterOrAdminAccount === 'function' && isMasterOrAdminAccount(currentStudentSession))
+          || (typeof hasPhase2Access === 'function' && hasPhase2Access(currentStudentSession));
+
+        let systemInstruction = DESK_CHAT_SYSTEM_INSTRUCTION + getDeskAiCalendarContextString();
+        if (activePhase === 1 && !isAdminOrPhase2) {
+          systemInstruction += `\n\nCRITICAL STUDENT PHASE 1 LOCK: The currently logged-in trader is in Phase 1 and has NOT yet unlocked or settled Phase 2. If they ask about Phase 2 rules, swing scaling (Option 1 / Option 2 1:4/1:5 targets), Phase 2 ₱20,000 profit goals, or advanced Phase 2 setups, do NOT reveal Phase 2 details. Politely inform them that Phase 2 protocols are locked until they complete Phase 1, and encourage them to focus entirely on their current Phase 1 checklist (₱10,000 profit goal, 1R standard risk, and 15m breakout + pullback rules).`;
+        }
+
         const response = await ai.models.generateContent({
           model: GEMINI_MODEL,
           contents,
           config: {
-            systemInstruction: DESK_CHAT_SYSTEM_INSTRUCTION
+            systemInstruction
           }
         });
 

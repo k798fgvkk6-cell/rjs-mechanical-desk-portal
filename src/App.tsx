@@ -17,7 +17,6 @@ import {
   FileSpreadsheet,
   Trash2,
   Key,
-  ExternalLink,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -92,6 +91,8 @@ interface LessonItem {
 
 interface CalendarEvent {
   id: string;
+  isoDate: string;
+  fullDateLabel: string;
   day: string;
   dayNum: number;
   timePHT?: string;
@@ -229,6 +230,8 @@ const calculateDynamicTradeMetrics = (
 const NOVEMBER_EVENTS: CalendarEvent[] = [
   {
     id: 'cal-nov-02',
+    isoDate: '2026-11-02',
+    fullDateLabel: 'November 02, 2026',
     day: 'Nov 02',
     dayNum: 2,
     impact: 'TRADABLE',
@@ -240,6 +243,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-03',
+    isoDate: '2026-11-03',
+    fullDateLabel: 'November 03, 2026',
     day: 'Nov 03',
     dayNum: 3,
     impact: 'RISKY',
@@ -251,6 +256,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-04',
+    isoDate: '2026-11-04',
+    fullDateLabel: 'November 04, 2026',
     day: 'Nov 04',
     dayNum: 4,
     impact: 'TRADABLE',
@@ -262,6 +269,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-05',
+    isoDate: '2026-11-05',
+    fullDateLabel: 'November 05, 2026',
     day: 'Nov 05',
     dayNum: 5,
     impact: 'TRADABLE',
@@ -273,6 +282,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-06',
+    isoDate: '2026-11-06',
+    fullDateLabel: 'November 06, 2026',
     day: 'Nov 06',
     dayNum: 6,
     impact: 'DONT_TRADE',
@@ -284,6 +295,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-09',
+    isoDate: '2026-11-09',
+    fullDateLabel: 'November 09, 2026',
     day: 'Nov 09',
     dayNum: 9,
     impact: 'TRADABLE',
@@ -295,6 +308,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-10',
+    isoDate: '2026-11-10',
+    fullDateLabel: 'November 10, 2026',
     day: 'Nov 10',
     dayNum: 10,
     impact: 'DONT_TRADE',
@@ -306,6 +321,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-11',
+    isoDate: '2026-11-11',
+    fullDateLabel: 'November 11, 2026',
     day: 'Nov 11',
     dayNum: 11,
     impact: 'RISKY',
@@ -317,6 +334,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-12',
+    isoDate: '2026-11-12',
+    fullDateLabel: 'November 12, 2026',
     day: 'Nov 12',
     dayNum: 12,
     impact: 'TRADABLE',
@@ -328,6 +347,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-13',
+    isoDate: '2026-11-13',
+    fullDateLabel: 'November 13, 2026',
     day: 'Nov 13',
     dayNum: 13,
     impact: 'DONT_TRADE',
@@ -339,6 +360,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-16',
+    isoDate: '2026-11-16',
+    fullDateLabel: 'November 16, 2026',
     day: 'Nov 16',
     dayNum: 16,
     impact: 'TRADABLE',
@@ -350,6 +373,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-17',
+    isoDate: '2026-11-17',
+    fullDateLabel: 'November 17, 2026',
     day: 'Nov 17',
     dayNum: 17,
     impact: 'RISKY',
@@ -361,6 +386,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-18',
+    isoDate: '2026-11-18',
+    fullDateLabel: 'November 18, 2026',
     day: 'Nov 18',
     dayNum: 18,
     impact: 'TRADABLE',
@@ -372,6 +399,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-19',
+    isoDate: '2026-11-19',
+    fullDateLabel: 'November 19, 2026',
     day: 'Nov 19',
     dayNum: 19,
     impact: 'TRADABLE',
@@ -383,6 +412,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-20',
+    isoDate: '2026-11-20',
+    fullDateLabel: 'November 20, 2026',
     day: 'Nov 20',
     dayNum: 20,
     impact: 'TRADABLE',
@@ -394,6 +425,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-23',
+    isoDate: '2026-11-23',
+    fullDateLabel: 'November 23, 2026',
     day: 'Nov 23',
     dayNum: 23,
     impact: 'TRADABLE',
@@ -405,6 +438,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-24',
+    isoDate: '2026-11-24',
+    fullDateLabel: 'November 24, 2026',
     day: 'Nov 24',
     dayNum: 24,
     impact: 'TRADABLE',
@@ -416,6 +451,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-25',
+    isoDate: '2026-11-25',
+    fullDateLabel: 'November 25, 2026',
     day: 'Nov 25',
     dayNum: 25,
     impact: 'DONT_TRADE',
@@ -427,6 +464,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-26',
+    isoDate: '2026-11-26',
+    fullDateLabel: 'November 26, 2026',
     day: 'Nov 26',
     dayNum: 26,
     impact: 'DONT_TRADE',
@@ -438,6 +477,8 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
   },
   {
     id: 'cal-nov-27',
+    isoDate: '2026-11-27',
+    fullDateLabel: 'November 27, 2026',
     day: 'Nov 27',
     dayNum: 27,
     impact: 'RISKY',
@@ -446,6 +487,334 @@ const NOVEMBER_EVENTS: CalendarEvent[] = [
     event: 'Black Friday Half-Day US Session (1:00 PM ET close)',
     directive: 'Thin post-holiday liquidity. Caution advised.',
     directiveNote: 'Thin post-holiday liquidity. Caution advised.'
+  }
+];
+
+const DECEMBER_EVENTS: CalendarEvent[] = [
+  {
+    id: 'cal-dec-nov30',
+    isoDate: '2026-11-30',
+    fullDateLabel: 'November 30, 2026',
+    day: 'Nov 30',
+    dayNum: 30,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '10:45 PM Chicago PMI (Low-impact yellow folder)',
+    event: '10:45 PM Chicago PMI (Low-impact yellow folder)',
+    directive: 'Clean 9:30 PM session. Maintain standard 1:3 RRR.',
+    directiveNote: 'Clean 9:30 PM session. Maintain standard 1:3 RRR.'
+  },
+  {
+    id: 'cal-dec-01',
+    isoDate: '2026-12-01',
+    fullDateLabel: 'December 01, 2026',
+    day: 'Dec 01',
+    dayNum: 1,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '10:45 PM Final Mfg PMI, 11:00 PM ISM Mfg PMI & JOLTS Job Openings',
+    event: '10:45 PM Final Mfg PMI, 11:00 PM ISM Mfg PMI & JOLTS Job Openings',
+    directive: 'Standard 9:30 PM entry. Maintain 1:3 RRR.',
+    directiveNote: 'Standard 9:30 PM entry. Maintain 1:3 RRR.'
+  },
+  {
+    id: 'cal-dec-02',
+    isoDate: '2026-12-02',
+    fullDateLabel: 'December 02, 2026',
+    day: 'Dec 02',
+    dayNum: 2,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '9:15 PM ADP Non-Farm Employment Change, 11:30 PM Crude Oil Inventories',
+    event: '9:15 PM ADP Non-Farm Employment Change, 11:30 PM Crude Oil Inventories',
+    directive: 'Pre-open release clears early. Clean 9:30 PM session.',
+    directiveNote: 'Pre-open release clears early. Clean 9:30 PM session.'
+  },
+  {
+    id: 'cal-dec-03',
+    isoDate: '2026-12-03',
+    fullDateLabel: 'December 03, 2026',
+    day: 'Dec 03',
+    dayNum: 3,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '9:30 PM Unemployment Claims, 11:00 PM ISM Services PMI',
+    event: '9:30 PM Unemployment Claims, 11:00 PM ISM Services PMI',
+    directive: 'Standard weekly release. Normal RJS execution.',
+    directiveNote: 'Standard weekly release. Normal RJS execution.'
+  },
+  {
+    id: 'cal-dec-04',
+    isoDate: '2026-12-04',
+    fullDateLabel: 'December 04, 2026',
+    day: 'Dec 04',
+    dayNum: 4,
+    impact: 'DONT_TRADE',
+    statusLabel: 'DONT TRADE',
+    events: '9:30 PM Non-Farm Payrolls, Unemployment Rate & Avg Hourly Earnings (3 Red USD Folders)',
+    event: '9:30 PM Non-Farm Payrolls, Unemployment Rate & Avg Hourly Earnings (3 Red USD Folders)',
+    directive: 'STAND DOWN. 3 Red USD Folders colliding at 9:30 PM NY Open.',
+    directiveNote: 'STAND DOWN. 3 Red USD Folders colliding at 9:30 PM NY Open.'
+  },
+  {
+    id: 'cal-dec-07',
+    isoDate: '2026-12-07',
+    fullDateLabel: 'December 07, 2026',
+    day: 'Dec 07',
+    dayNum: 7,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: 'No Major US Data',
+    event: 'No Major US Data',
+    directive: 'Pristine conditions. Standard 1:3 protocol.',
+    directiveNote: 'Pristine conditions. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-08',
+    isoDate: '2026-12-08',
+    fullDateLabel: 'December 08, 2026',
+    day: 'Dec 08',
+    dayNum: 8,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '7:00 PM NFIB Small Business Index, 9:15 PM ADP Weekly Employment, 9:30 PM Trade Balance',
+    event: '7:00 PM NFIB Small Business Index, 9:15 PM ADP Weekly Employment, 9:30 PM Trade Balance',
+    directive: 'Low-impact USD data. Normal 9:30 PM session.',
+    directiveNote: 'Low-impact USD data. Normal 9:30 PM session.'
+  },
+  {
+    id: 'cal-dec-09',
+    isoDate: '2026-12-09',
+    fullDateLabel: 'December 09, 2026',
+    day: 'Dec 09',
+    dayNum: 9,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '11:00 PM Existing Home Sales + 3:00 AM FOMC Rate/Projections/Statement/Press Conf (4 Red USD Folders)',
+    event: '11:00 PM Existing Home Sales + 3:00 AM FOMC Rate/Projections/Statement/Press Conf (4 Red USD Folders)',
+    directive: 'Close all positions before 3:00 AM — 4 Red USD Folders scheduled at 3:00 AM. Half risk (0.5R).',
+    directiveNote: 'Close all positions before 3:00 AM — 4 Red USD Folders scheduled at 3:00 AM. Half risk (0.5R).'
+  },
+  {
+    id: 'cal-dec-10',
+    isoDate: '2026-12-10',
+    fullDateLabel: 'December 10, 2026',
+    day: 'Dec 10',
+    dayNum: 10,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '9:30 PM Core CPI m/m, Core CPI y/y, CPI m/m & CPI y/y (4 Red USD Folders)',
+    event: '9:30 PM Core CPI m/m, Core CPI y/y, CPI m/m & CPI y/y (4 Red USD Folders)',
+    directive: 'Trade only after 9:30 PM Red Folders clear; watch for 10:30 PM DST aftershock and wait for the correction first before assuming a trend. Half risk (0.5R).',
+    directiveNote: 'Trade only after 9:30 PM Red Folders clear; watch for 10:30 PM DST aftershock and wait for the correction first before assuming a trend. Half risk (0.5R).'
+  },
+  {
+    id: 'cal-dec-11',
+    isoDate: '2026-12-11',
+    fullDateLabel: 'December 11, 2026',
+    day: 'Dec 11',
+    dayNum: 11,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: 'No Major US Session Data (2:01 AM 30-y Bond Auction & 3:00 AM Federal Budget clear overnight)',
+    event: 'No Major US Session Data (2:01 AM 30-y Bond Auction & 3:00 AM Federal Budget clear overnight)',
+    directive: 'Clean Friday NY Open. Standard 1:3 protocol.',
+    directiveNote: 'Clean Friday NY Open. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-14',
+    isoDate: '2026-12-14',
+    fullDateLabel: 'December 14, 2026',
+    day: 'Dec 14',
+    dayNum: 14,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: 'No Major US Data (9:30 PM CAD CPI only)',
+    event: 'No Major US Data (9:30 PM CAD CPI only)',
+    directive: 'Pristine USD conditions. Standard 1:3 protocol.',
+    directiveNote: 'Pristine USD conditions. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-15',
+    isoDate: '2026-12-15',
+    fullDateLabel: 'December 15, 2026',
+    day: 'Dec 15',
+    dayNum: 15,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '9:30 PM Core PPI m/m & PPI m/m (2 Red USD Folders)',
+    event: '9:30 PM Core PPI m/m & PPI m/m (2 Red USD Folders)',
+    directive: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).',
+    directiveNote: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).'
+  },
+  {
+    id: 'cal-dec-16',
+    isoDate: '2026-12-16',
+    fullDateLabel: 'December 16, 2026',
+    day: 'Dec 16',
+    dayNum: 16,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '9:30 PM Core Retail Sales m/m & Retail Sales m/m (2 Red USD Folders)',
+    event: '9:30 PM Core Retail Sales m/m & Retail Sales m/m (2 Red USD Folders)',
+    directive: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).',
+    directiveNote: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).'
+  },
+  {
+    id: 'cal-dec-17',
+    isoDate: '2026-12-17',
+    fullDateLabel: 'December 17, 2026',
+    day: 'Dec 17',
+    dayNum: 17,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '9:30 PM Philly Fed Mfg Index, Unemployment Claims & Building Permits; 11:00 PM Pending Home Sales',
+    event: '9:30 PM Philly Fed Mfg Index, Unemployment Claims & Building Permits; 11:00 PM Pending Home Sales',
+    directive: 'Medium-impact USD data. Standard 1:3 protocol.',
+    directiveNote: 'Medium-impact USD data. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-18',
+    isoDate: '2026-12-18',
+    fullDateLabel: 'December 18, 2026',
+    day: 'Dec 18',
+    dayNum: 18,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '11:00 PM Revised UoM Consumer Sentiment & Inflation Expectations',
+    event: '11:00 PM Revised UoM Consumer Sentiment & Inflation Expectations',
+    directive: 'Late-session sentiment print. Standard 1:3 protocol.',
+    directiveNote: 'Late-session sentiment print. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-21',
+    isoDate: '2026-12-21',
+    fullDateLabel: 'December 21, 2026',
+    day: 'Dec 21',
+    dayNum: 21,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: 'No Major US Data',
+    event: 'No Major US Data',
+    directive: 'Pristine conditions. Standard 1:3 protocol.',
+    directiveNote: 'Pristine conditions. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-22',
+    isoDate: '2026-12-22',
+    fullDateLabel: 'December 22, 2026',
+    day: 'Dec 22',
+    dayNum: 22,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '9:15 PM ADP Weekly Employment Change, 11:00 PM CB Consumer Confidence',
+    event: '9:15 PM ADP Weekly Employment Change, 11:00 PM CB Consumer Confidence',
+    directive: 'Low/medium USD releases. Normal 9:30 PM session.',
+    directiveNote: 'Low/medium USD releases. Normal 9:30 PM session.'
+  },
+  {
+    id: 'cal-dec-23',
+    isoDate: '2026-12-23',
+    fullDateLabel: 'December 23, 2026',
+    day: 'Dec 23',
+    dayNum: 23,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '9:30 PM Core PCE Price Index m/m & Final GDP q/q (2 Red USD Folders)',
+    event: '9:30 PM Core PCE Price Index m/m & Final GDP q/q (2 Red USD Folders)',
+    directive: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).',
+    directiveNote: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).'
+  },
+  {
+    id: 'cal-dec-24',
+    isoDate: '2026-12-24',
+    fullDateLabel: 'December 24, 2026',
+    day: 'Dec 24',
+    dayNum: 24,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '9:30 PM Unemployment Claims (Christmas Eve early close / thin institutional liquidity)',
+    event: '9:30 PM Unemployment Claims (Christmas Eve early close / thin institutional liquidity)',
+    directive: 'Holiday liquidity drain. Half risk & fast 1:1 BE lock.',
+    directiveNote: 'Holiday liquidity drain. Half risk & fast 1:1 BE lock.'
+  },
+  {
+    id: 'cal-dec-25',
+    isoDate: '2026-12-25',
+    fullDateLabel: 'December 25, 2026',
+    day: 'Dec 25',
+    dayNum: 25,
+    impact: 'DONT_TRADE',
+    statusLabel: 'DONT TRADE',
+    events: 'All Day USD Bank Holiday (Christmas Day — US Markets Closed)',
+    event: 'All Day USD Bank Holiday (Christmas Day — US Markets Closed)',
+    directive: 'STAND DOWN. Markets closed. Go to sleep.',
+    directiveNote: 'STAND DOWN. Markets closed. Go to sleep.'
+  },
+  {
+    id: 'cal-dec-28',
+    isoDate: '2026-12-28',
+    fullDateLabel: 'December 28, 2026',
+    day: 'Dec 28',
+    dayNum: 28,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '9:30 PM Goods Trade Balance & Prelim Wholesale Inventories (Year-end thin holiday volume)',
+    event: '9:30 PM Goods Trade Balance & Prelim Wholesale Inventories (Year-end thin holiday volume)',
+    directive: 'Post-holiday thin volume. Half risk & fast 1:1 BE lock.',
+    directiveNote: 'Post-holiday thin volume. Half risk & fast 1:1 BE lock.'
+  },
+  {
+    id: 'cal-dec-29',
+    isoDate: '2026-12-29',
+    fullDateLabel: 'December 29, 2026',
+    day: 'Dec 29',
+    dayNum: 29,
+    impact: 'TRADABLE',
+    statusLabel: 'TRADABLE (1R)',
+    events: '10:00 PM HPI m/m & S&P/CS Composite-20 HPI y/y',
+    event: '10:00 PM HPI m/m & S&P/CS Composite-20 HPI y/y',
+    directive: 'Low-impact housing data. Standard 1:3 protocol.',
+    directiveNote: 'Low-impact housing data. Standard 1:3 protocol.'
+  },
+  {
+    id: 'cal-dec-30',
+    isoDate: '2026-12-30',
+    fullDateLabel: 'December 30, 2026',
+    day: 'Dec 30',
+    dayNum: 30,
+    impact: 'RISKY',
+    statusLabel: 'RISKY (0.5R)',
+    events: '10:45 PM Chicago PMI, 11:30 PM Crude Oil Inventories + 3:00 AM FOMC Meeting Minutes (1 Red USD Folder)',
+    event: '10:45 PM Chicago PMI, 11:30 PM Crude Oil Inventories + 3:00 AM FOMC Meeting Minutes (1 Red USD Folder)',
+    directive: 'Close all positions before 3:00 AM — 1 Red USD Folder (FOMC Minutes) at 3:00 AM. Half risk (0.5R).',
+    directiveNote: 'Close all positions before 3:00 AM — 1 Red USD Folder (FOMC Minutes) at 3:00 AM. Half risk (0.5R).'
+  },
+  {
+    id: 'cal-dec-31',
+    isoDate: '2026-12-31',
+    fullDateLabel: 'December 31, 2026',
+    day: 'Dec 31',
+    dayNum: 31,
+    impact: 'DONT_TRADE',
+    statusLabel: 'DONT TRADE',
+    events: "9:30 PM Unemployment Claims (New Year's Eve year-end institutional rebalancing & thin liquidity)",
+    event: "9:30 PM Unemployment Claims (New Year's Eve year-end institutional rebalancing & thin liquidity)",
+    directive: 'STAND DOWN. Year-end rebalancing & thin liquidity.',
+    directiveNote: 'STAND DOWN. Year-end rebalancing & thin liquidity.'
+  },
+  {
+    id: 'cal-jan-01',
+    isoDate: '2027-01-01',
+    fullDateLabel: 'January 01, 2027',
+    day: 'Jan 01',
+    dayNum: 1,
+    impact: 'DONT_TRADE',
+    statusLabel: 'DONT TRADE',
+    events: "All Day USD Bank Holiday (New Year's Day — US Markets Closed)",
+    event: "All Day USD Bank Holiday (New Year's Day — US Markets Closed)",
+    directive: 'STAND DOWN. Markets closed. Happy New Year!',
+    directiveNote: 'STAND DOWN. Markets closed. Happy New Year!'
   }
 ];
 
@@ -860,9 +1229,10 @@ export default function App() {
   const [riskProfile, setRiskProfile] = useState<5 | 10>(10);
   const [checklist, setChecklist] = useState<boolean[]>([true, true, true, true, true, true, true, true]);
 
-  // November Risk Calendar
+  // Risk Calendar (December 2026 active default, November 2026 archived)
+  const [calendarMonth, setCalendarMonth] = useState<'dec2026' | 'nov2026'>('dec2026');
   const [calendarFilter, setCalendarFilter] = useState<'ALL' | 'TRADABLE' | 'RISKY' | 'DONT_TRADE'>('ALL');
-  const [selectedCalendarDayNum, setSelectedCalendarDayNum] = useState<number | null>(null);
+  const [selectedCalendarIsoDate, setSelectedCalendarIsoDate] = useState<string | null>(null);
 
   // Video Vault & Curriculum & Tier Gating
   const [curriculumPhase, setCurriculumPhase] = useState<number>(1);
@@ -1839,14 +2209,20 @@ export default function App() {
         weekday: 'short'
       });
       const parts = formatter.formatToParts(now);
-      const m = parseInt(parts.find(p => p.type === 'month')?.value || '11', 10) - 1; // 10 = Nov
-      const d = parseInt(parts.find(p => p.type === 'day')?.value || '11', 10);
-      const dayName = parts.find(p => p.type === 'weekday')?.value || 'Wed';
+      const y = parseInt(parts.find(p => p.type === 'year')?.value || '2026', 10);
+      const m = parseInt(parts.find(p => p.type === 'month')?.value || '11', 10) - 1;
+      const d = parseInt(parts.find(p => p.type === 'day')?.value || '30', 10);
+      const dayName = parts.find(p => p.type === 'weekday')?.value || 'Mon';
       const isWknd = dayName === 'Sat' || dayName === 'Sun';
-      return { month: m, day: d, isWeekend: isWknd, fullDate: now };
+      const isoDate = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      return { year: y, month: m, day: d, isWeekend: isWknd, fullDate: now, isoDate };
     } catch {
       const now = new Date();
-      return { month: now.getMonth(), day: now.getDate(), isWeekend: now.getDay() === 0 || now.getDay() === 6, fullDate: now };
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      const d = now.getDate();
+      const isoDate = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      return { year: y, month: m, day: d, isWeekend: now.getDay() === 0 || now.getDay() === 6, fullDate: now, isoDate };
     }
   };
 
@@ -1854,43 +2230,86 @@ export default function App() {
   const currentCalMonth = manilaToday.month;
   const currentCalDay = manilaToday.day;
   const isWeekend = manilaToday.isWeekend;
-  const isNovember = currentCalMonth === 10;
+  const todayManilaIso = manilaToday.isoDate;
 
   const calMonthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const formattedTodayDateString = `${calMonthNames[currentCalMonth]} ${currentCalDay.toString().padStart(2, '0')}, ${manilaToday.fullDate.getFullYear()}`;
+  const calShortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const formattedTodayDateString = `${calMonthNames[currentCalMonth]} ${currentCalDay.toString().padStart(2, '0')}, ${manilaToday.year}`;
+  const todayShortLabel = `${calShortMonths[currentCalMonth]} ${currentCalDay.toString().padStart(2, '0')}`;
 
-  const activeProjectedDay = selectedCalendarDayNum !== null ? selectedCalendarDayNum : currentCalDay;
-  const activeDisplayedEvent = NOVEMBER_EVENTS.find(e => e.dayNum === activeProjectedDay);
-  const todayMatchedEvent = isNovember ? NOVEMBER_EVENTS.find(e => e.dayNum === currentCalDay) : undefined;
+  const activeCalendarEvents = calendarMonth === 'dec2026' ? DECEMBER_EVENTS : NOVEMBER_EVENTS;
+  const calendarStats = {
+    all: activeCalendarEvents.length,
+    tradable: activeCalendarEvents.filter(e => e.impact === 'TRADABLE').length,
+    risky: activeCalendarEvents.filter(e => e.impact === 'RISKY').length,
+    dontTrade: activeCalendarEvents.filter(e => e.impact === 'DONT_TRADE').length
+  };
 
-  const getRelativeTimeBadge = (dayNum: number, currentDay: number) => {
-    const diff = dayNum - currentDay;
+  const activeProjectedIsoDate = selectedCalendarIsoDate !== null ? selectedCalendarIsoDate : todayManilaIso;
+  const activeDisplayedEvent = activeCalendarEvents.find(e => e.isoDate === activeProjectedIsoDate);
+  const todayInActiveSchedule = activeCalendarEvents.some(e => e.isoDate === todayManilaIso);
+
+  const diffCalendarDays = (targetIso: string, referenceIso: string) => {
+    const [ty, tm, td] = targetIso.split('-').map(Number);
+    const [ry, rm, rd] = referenceIso.split('-').map(Number);
+    const targetUtc = Date.UTC(ty, tm - 1, td);
+    const refUtc = Date.UTC(ry, rm - 1, rd);
+    return Math.round((targetUtc - refUtc) / 86400000);
+  };
+
+  const getRelativeTimeBadge = (
+    targetIso: string,
+    referenceIso: string,
+    impact?: 'TRADABLE' | 'RISKY' | 'DONT_TRADE'
+  ) => {
+    const diff = diffCalendarDays(targetIso, referenceIso);
     if (diff === 0) {
+      if (impact === 'TRADABLE') {
+        return {
+          relType: "today" as const,
+          text: "TODAY",
+          dotClass: "bg-emerald-400 animate-ping",
+          badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.25)] animate-pulse"
+        };
+      }
+      if (impact === 'DONT_TRADE') {
+        return {
+          relType: "today" as const,
+          text: "TODAY",
+          dotClass: "bg-rose-400 animate-ping",
+          badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/50 shadow-[0_0_10px_rgba(244,63,94,0.25)] animate-pulse"
+        };
+      }
       return {
+        relType: "today" as const,
         text: "TODAY",
         dotClass: "bg-amber-400 animate-ping",
         badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_10px_rgba(245,158,11,0.25)] animate-pulse"
       };
     } else if (diff === 1) {
       return {
+        relType: "future" as const,
         text: "TOMORROW / 1 DAY FROM NOW",
         dotClass: "bg-sky-400",
         badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm"
       };
     } else if (diff > 1) {
       return {
+        relType: "future" as const,
         text: `${diff} DAYS FROM NOW`,
         dotClass: "bg-sky-400",
         badgeClass: "bg-sky-500/20 text-sky-300 border-sky-500/40 shadow-sm"
       };
     } else if (diff === -1) {
       return {
+        relType: "past" as const,
         text: "1 DAY AGO",
         dotClass: "bg-slate-400",
         badgeClass: "bg-slate-800/80 text-slate-300 border-slate-700 shadow-sm"
       };
     } else {
       return {
+        relType: "past" as const,
         text: `${Math.abs(diff)} DAYS AGO`,
         dotClass: "bg-slate-400",
         badgeClass: "bg-slate-800/80 text-slate-300 border-slate-700 shadow-sm"
@@ -2736,20 +3155,20 @@ export default function App() {
       
       {/* HEADER ECOSYSTEM */}
       <header className="border-b border-hairline bg-[#07090e]/95 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5">
           
           {/* Left: Brand & Identity */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 whitespace-nowrap">
                 <span className="text-sm sm:text-base font-extrabold tracking-wider text-white">RYAN JADE</span>
                 <span className="text-xs font-mono text-emerald-400 font-bold">//</span>
                 <span className="text-xs sm:text-sm font-semibold tracking-wide text-slate-300">MECHANICAL DESK</span>
               </div>
-              <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+              <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400 whitespace-nowrap">
                 <span className="text-emerald-400">STUDENT TERMINAL</span>
                 <span>·</span>
                 <span>USTECH100 EXCLUSIVE</span>
@@ -2757,15 +3176,15 @@ export default function App() {
             </div>
           </div>
 
-          {/* Center / Right: Live Clock, NY Countdown, Student Identity & Tier Badge & LOG OUT */}
-          <div className="flex items-center flex-wrap gap-2.5 sm:gap-4">
+          {/* Center / Right: Live Clock, NY Countdown, Student Identity, Tier Badge, LOG OUT & Utility Toggles */}
+          <div className="flex items-center flex-wrap xl:flex-nowrap gap-1.5 sm:gap-2">
             
             {/* Student Trader Full Name */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0e131e] border border-hairline">
-              <User className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0e131e] border border-hairline shrink-0">
+              <User className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <div className="text-[11px] leading-tight">
                 <div className="text-slate-400 text-[9px] uppercase tracking-wider font-mono">ENROLLED TRADER</div>
-                <div className="text-white font-mono font-bold truncate max-w-[140px] sm:max-w-[200px]">
+                <div className="text-white font-mono font-bold truncate max-w-[130px] 2xl:max-w-[180px]">
                   {currentStudent?.full_name || 'STUDENT TRADER'}
                 </div>
               </div>
@@ -2775,7 +3194,7 @@ export default function App() {
             {(() => {
               const tierInfo = getTierBadge(currentStudent?.tier, currentStudent?.full_name);
               return (
-                <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border font-mono text-xs font-bold ${tierInfo.badgeClass}`}>
+                <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border font-mono text-xs font-bold whitespace-nowrap shrink-0 ${tierInfo.badgeClass}`}>
                   <span className={`w-2 h-2 rounded-full ${tierInfo.dotClass}`}></span>
                   <span>{tierInfo.label}</span>
                 </div>
@@ -2783,8 +3202,8 @@ export default function App() {
             })()}
 
             {/* Manila Desk Time */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0e131e] border border-hairline">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <div className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0e131e] border border-hairline whitespace-nowrap shrink-0">
+              <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <div className="text-[11px] leading-tight">
                 <div className="text-slate-400 text-[9px] uppercase tracking-wider font-mono">MANILA (PHT)</div>
                 <div className="text-white font-mono font-bold num-mono text-xs">{manilaClock}</div>
@@ -2792,7 +3211,7 @@ export default function App() {
             </div>
 
             {/* Countdown to 9:30 PM NY Open */}
-            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg ${isNyActive ? 'bg-emerald-500/10 border border-emerald-500/30' : 'bg-amber-500/10 border border-amber-500/30'}`}>
+            <div className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${isNyActive ? 'bg-emerald-500/10 border border-emerald-500/30' : 'bg-amber-500/10 border border-amber-500/30'}`}>
               <div className={`w-2 h-2 rounded-full ${isNyActive ? 'bg-emerald-400 animate-ping' : 'bg-amber-400 animate-pulse'}`}></div>
               <div className="text-[11px] leading-tight">
                 <div className={`text-[9px] uppercase tracking-wider font-mono ${isNyActive ? 'text-emerald-400' : 'text-amber-400/80'}`}>9:30 PM NY OPEN</div>
@@ -2811,10 +3230,10 @@ export default function App() {
                     setAdminModalOpen(true);
                     playTone(620, 'sine', 0.04);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                   title="Master Admin: Manage Student Phase 1 / Phase 2 Access"
                 >
-                  <Users className="w-3.5 h-3.5 text-amber-400" />
+                  <Users className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>ADMIN: STUDENTS</span>
                 </button>
 
@@ -2824,10 +3243,10 @@ export default function App() {
                     setAdminAssignmentsModalOpen(true);
                     playTone(620, 'sine', 0.04);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                   title="Master Admin: Review Student Assignments & Chart Markups"
                 >
-                  <ClipboardList className="w-3.5 h-3.5 text-amber-400" />
+                  <ClipboardList className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>ADMIN: ASSIGNMENTS</span>
                   <span
                     className={`px-1.5 py-0.2 rounded text-[10px] font-mono font-bold num-mono ${
@@ -2842,56 +3261,46 @@ export default function App() {
               </>
             )}
 
-            {/* Sleek LOG OUT Button in Top Nav */}
-            <button
-              onClick={handleLogout}
-              className="px-3 py-1.5 rounded-lg bg-rose-950/30 border border-rose-500/40 text-rose-300 hover:text-white hover:bg-rose-900/50 hover:border-rose-400 font-mono text-xs font-semibold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Log Out / Lock Desk Terminal"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>LOG OUT</span>
-            </button>
+            {/* Sleek LOG OUT + Audio + Theme Controls */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                onClick={handleLogout}
+                className="px-2.5 py-1.5 rounded-lg bg-rose-950/30 border border-rose-500/40 text-rose-300 hover:text-white hover:bg-rose-900/50 hover:border-rose-400 font-mono text-xs font-semibold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                title="Log Out / Lock Desk Terminal"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>LOG OUT</span>
+              </button>
 
-            {/* Standalone portal.html Quick Access Link */}
-            <a
-              href="/portal.html"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0e131e] border border-hairline text-slate-400 hover:text-emerald-400 text-xs font-mono transition-colors"
-              title="Open the standalone single-file portal.html application"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>portal.html</span>
-            </a>
+              {/* Audio Toggle Action */}
+              <button
+                onClick={() => {
+                  setAudioEnabled(!audioEnabled);
+                  playTone(660);
+                }}
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                title="Toggle Institutional Terminal Audio Blips"
+              >
+                {audioEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4" />}
+              </button>
 
-            {/* Audio Toggle Action */}
-            <button
-              onClick={() => {
-                setAudioEnabled(!audioEnabled);
-                playTone(660);
-              }}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-              title="Toggle Institutional Terminal Audio Blips"
-            >
-              {audioEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4" />}
-            </button>
-
-            {/* Bright Mode / Dark Mode Toggle Action */}
-            <button
-              onClick={() => {
-                setIsBrightMode((prev) => !prev);
-                playTone(720, 'sine', 0.05);
-              }}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-              title={isBrightMode ? 'Switch to Dark Mode' : 'Switch to Bright Mode'}
-              aria-label={isBrightMode ? 'Switch to Dark Mode' : 'Switch to Bright Mode'}
-            >
-              {isBrightMode ? (
-                <Moon className="w-4 h-4 text-slate-700" />
-              ) : (
-                <Sun className="w-4 h-4 text-amber-400" />
-              )}
-            </button>
+              {/* Bright Mode / Dark Mode Toggle Action */}
+              <button
+                onClick={() => {
+                  setIsBrightMode((prev) => !prev);
+                  playTone(720, 'sine', 0.05);
+                }}
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                title={isBrightMode ? 'Switch to Dark Mode' : 'Switch to Bright Mode'}
+                aria-label={isBrightMode ? 'Switch to Dark Mode' : 'Switch to Bright Mode'}
+              >
+                {isBrightMode ? (
+                  <Moon className="w-4 h-4 text-slate-700" />
+                ) : (
+                  <Sun className="w-4 h-4 text-amber-400" />
+                )}
+              </button>
+            </div>
 
           </div>
 
@@ -3013,16 +3422,49 @@ export default function App() {
         {activeTab === 'defense' && (
           <div className="space-y-6">
             
-            {/* 1. TOP: NOVEMBER MASTER RISK CALENDAR */}
+            {/* 1. TOP: MASTER RISK CALENDAR */}
             <div className="glass-card rounded-xl p-5 border-hairline">
               
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-hairline mb-4">
+              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-hairline mb-4">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
                     <h4 className="text-sm font-bold tracking-wide text-white uppercase">CALENDAR</h4>
+                    {/* Month Switcher */}
+                    <div className="flex items-center gap-1 p-0.5 bg-[#0a0d15] rounded-lg border border-hairline text-[10px] font-mono ml-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCalendarMonth('dec2026');
+                          setSelectedCalendarIsoDate(null);
+                          playTone(500, 'sine', 0.03);
+                        }}
+                        className={`px-2.5 py-1 rounded font-semibold transition-colors cursor-pointer ${
+                          calendarMonth === 'dec2026'
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+                            : 'text-slate-400 hover:text-white border border-transparent'
+                        }`}
+                      >
+                        December 2026 – Jan 1, 2027
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCalendarMonth('nov2026');
+                          setSelectedCalendarIsoDate(null);
+                          playTone(460, 'sine', 0.03);
+                        }}
+                        className={`px-2.5 py-1 rounded font-semibold transition-colors cursor-pointer ${
+                          calendarMonth === 'nov2026'
+                            ? 'bg-slate-800 text-white border border-slate-600/60'
+                            : 'text-slate-400 hover:text-white border border-transparent'
+                        }`}
+                      >
+                        November 2026 (Archived)
+                      </button>
+                    </div>
                   </div>
-                  <p className="text-[11px] font-mono mt-0.5">
+                  <p className="text-[11px] font-mono mt-1">
                     <span className="text-emerald-400 font-bold">TRADABLE</span> = Trade,{' '}
                     <span className="text-amber-400 font-bold">RISKY</span> = Half Risk,{' '}
                     <span className="text-rose-400 font-bold">DONT TRADE</span> = Go To Sleep, -ryanjadehandsome
@@ -3030,17 +3472,18 @@ export default function App() {
                 </div>
 
                 {/* Filter buttons with Statistical Counts */}
-                <div className="flex items-center gap-1 p-1 bg-[#0a0d15] rounded-lg border border-hairline text-[11px] font-mono">
+                <div className="flex items-center gap-1 p-1 bg-[#0a0d15] rounded-lg border border-hairline text-[11px] font-mono self-start xl:self-auto">
                   {(
                     [
-                      { key: 'ALL', label: 'ALL (20)' },
-                      { key: 'TRADABLE', label: 'TRADABLE (11)' },
-                      { key: 'RISKY', label: 'RISKY (4)' },
-                      { key: 'DONT_TRADE', label: 'DONT TRADE (5)' }
+                      { key: 'ALL', label: `ALL (${calendarStats.all})` },
+                      { key: 'TRADABLE', label: `TRADABLE (${calendarStats.tradable})` },
+                      { key: 'RISKY', label: `RISKY (${calendarStats.risky})` },
+                      { key: 'DONT_TRADE', label: `DONT TRADE (${calendarStats.dontTrade})` }
                     ] as const
                   ).map(f => (
                     <button
                       key={f.key}
+                      type="button"
                       onClick={() => {
                         setCalendarFilter(f.key);
                         playTone(480, 'sine', 0.03);
@@ -3065,16 +3508,17 @@ export default function App() {
 
               {/* Dynamic ACTIVE DIRECTIVE Top Banner (Clickable to Reset) */}
               {activeDisplayedEvent ? (() => {
-                const isProjectingToday = isNovember && activeDisplayedEvent.dayNum === currentCalDay;
-                const relBadge = getRelativeTimeBadge(activeDisplayedEvent.dayNum, currentCalDay);
+                const isProjectingToday = activeDisplayedEvent.isoDate === todayManilaIso;
+                const relBadge = getRelativeTimeBadge(activeDisplayedEvent.isoDate, todayManilaIso, activeDisplayedEvent.impact);
                 return (
                   <div
+                    data-cal-impact={activeDisplayedEvent.impact}
                     onClick={() => {
-                      setSelectedCalendarDayNum(null);
+                      setSelectedCalendarIsoDate(null);
                       playTone(600, 'sine', 0.04);
                     }}
-                    title="Click banner to reset to Today's Directive (Nov 11)"
-                    className={`mb-4 rounded-xl p-4 border transition-all duration-300 relative cursor-pointer select-none group ${
+                    title="Click banner to reset to Today's Directive"
+                    className={`cal-spotlight-banner mb-4 rounded-xl p-4 border transition-all duration-300 relative cursor-pointer select-none group ${
                       activeDisplayedEvent.impact === 'TRADABLE'
                         ? 'border-emerald-500/60 bg-gradient-to-r from-emerald-950/50 via-[#0c1815] to-[#0a0d15] shadow-[0_0_25px_rgba(16,185,129,0.22)]'
                         : activeDisplayedEvent.impact === 'RISKY'
@@ -3082,7 +3526,7 @@ export default function App() {
                         : 'border-rose-500/60 bg-gradient-to-r from-rose-950/50 via-[#180d12] to-[#0a0d15] shadow-[0_0_25px_rgba(244,63,94,0.22)]'
                     }`}
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-hairline">
+                    <div className="cal-spotlight-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-hairline">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
                           className={`w-2.5 h-2.5 rounded-full tactical-pulse ${
@@ -3093,10 +3537,14 @@ export default function App() {
                               : 'bg-rose-400'
                           }`}
                         ></span>
-                        <span className="text-xs font-mono uppercase font-bold tracking-wider text-white">
-                          {activeDisplayedEvent.day.toUpperCase()} (NOVEMBER {activeDisplayedEvent.dayNum.toString().padStart(2, '0')}, 2026)
+                        <span className="cal-spotlight-title text-xs font-mono uppercase font-bold tracking-wider text-white">
+                          {activeDisplayedEvent.day.toUpperCase()} ({activeDisplayedEvent.fullDateLabel.toUpperCase()})
                         </span>
-                        <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 ${relBadge.badgeClass}`}>
+                        <span
+                          data-rel-type={relBadge.relType}
+                          data-cal-impact={activeDisplayedEvent.impact}
+                          className={`cal-rel-badge text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border flex items-center gap-1.5 ${relBadge.badgeClass}`}
+                        >
                           <span className={`w-1.5 h-1.5 rounded-full ${relBadge.dotClass}`}></span>
                           ● {relBadge.text}
                         </span>
@@ -3107,17 +3555,17 @@ export default function App() {
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setSelectedCalendarDayNum(null);
+                              setSelectedCalendarIsoDate(null);
                               playTone(600, 'sine', 0.04);
                             }}
-                            className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer flex items-center gap-1.5 shadow-sm shrink-0"
+                            className="cal-spotlight-reset-btn text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer flex items-center gap-1.5 shadow-sm shrink-0"
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                            RESET TO TODAY (NOV {currentCalDay.toString().padStart(2, '0')})
+                            {todayInActiveSchedule ? `RESET TO TODAY (${todayShortLabel})` : 'CLEAR SELECTION'}
                           </button>
                         ) : null}
                         <span
-                          className={`text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${
+                          className={`cal-spotlight-status-pill text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${
                             activeDisplayedEvent.impact === 'TRADABLE'
                               ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.3)]'
                               : activeDisplayedEvent.impact === 'RISKY'
@@ -3135,13 +3583,13 @@ export default function App() {
                     </div>
                     <div className="pt-2.5 space-y-1.5 text-xs font-mono">
                       <div className="text-slate-300 flex items-start gap-2">
-                        <span className="text-slate-400 font-bold shrink-0">EVENTS:</span>
-                        <span className="text-slate-200">{activeDisplayedEvent.events || activeDisplayedEvent.event}</span>
+                        <span className="cal-spotlight-events-label text-slate-400 font-bold shrink-0">EVENTS:</span>
+                        <span className="cal-spotlight-events text-slate-200">{activeDisplayedEvent.events || activeDisplayedEvent.event}</span>
                       </div>
                       <div className="text-slate-300 flex items-start gap-2">
-                        <strong className="font-bold text-white shrink-0">NOTE:</strong>
+                        <strong className="cal-spotlight-note-label font-bold text-white shrink-0">NOTE:</strong>
                         <span
-                          className={`font-semibold ${
+                          className={`cal-spotlight-note font-semibold ${
                             activeDisplayedEvent.impact === 'TRADABLE'
                               ? 'text-emerald-300'
                               : activeDisplayedEvent.impact === 'RISKY'
@@ -3155,13 +3603,44 @@ export default function App() {
                     </div>
                   </div>
                 );
-              })() : isWeekend ? (
+              })() : calendarMonth === 'nov2026' ? (
                 <div
+                  data-cal-impact="NEUTRAL"
                   onClick={() => {
-                    setSelectedCalendarDayNum(null);
+                    setCalendarMonth('dec2026');
+                    setSelectedCalendarIsoDate(null);
                     playTone(600, 'sine', 0.04);
                   }}
-                  className="mb-4 rounded-xl p-4 border border-slate-700/60 bg-gradient-to-r from-slate-900/80 via-[#0e131d] to-[#0a0d15] shadow-lg transition-all duration-300 cursor-pointer"
+                  className="cal-spotlight-banner mb-4 rounded-xl p-4 border border-slate-700/60 bg-[#0a0d15] shadow-md transition-all duration-300 cursor-pointer"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                      <span className="text-xs font-mono uppercase font-bold tracking-wider text-white">
+                        NOVEMBER 2026 (ARCHIVED SCHEDULE)
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full border bg-slate-800 border-slate-700 text-slate-300">
+                        ARCHIVED — CLICK ANY DAY OR RETURN TO DEC 2026
+                      </span>
+                    </div>
+                  </div>
+                  <div className="pt-2.5 space-y-1.5 text-xs font-mono">
+                    <div className="text-slate-300 flex items-start gap-2">
+                      <strong className="font-bold text-white shrink-0">NOTE:</strong>
+                      <span className="text-slate-300">Viewing archived November 2026 desk schedule. Click a card below to inspect or click here to jump back to active December 2026.</span>
+                    </div>
+                  </div>
+                </div>
+              ) : isWeekend ? (
+                <div
+                  data-cal-impact="NEUTRAL"
+                  onClick={() => {
+                    setSelectedCalendarIsoDate(null);
+                    playTone(600, 'sine', 0.04);
+                  }}
+                  className="cal-spotlight-banner mb-4 rounded-xl p-4 border border-slate-700/60 bg-gradient-to-r from-slate-900/80 via-[#0e131d] to-[#0a0d15] shadow-lg transition-all duration-300 cursor-pointer"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -3190,13 +3669,14 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-              ) : !isNovember ? (
+              ) : (
                 <div
+                  data-cal-impact="NEUTRAL"
                   onClick={() => {
-                    setSelectedCalendarDayNum(null);
+                    setSelectedCalendarIsoDate(null);
                     playTone(600, 'sine', 0.04);
                   }}
-                  className="mb-4 rounded-xl p-4 border border-slate-700/60 bg-[#0a0d15] shadow-md transition-all duration-300 cursor-pointer"
+                  className="cal-spotlight-banner mb-4 rounded-xl p-4 border border-slate-700/60 bg-[#0a0d15] shadow-md transition-all duration-300 cursor-pointer"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-slate-800">
                     <div className="flex items-center gap-2">
@@ -3218,7 +3698,7 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-              ) : null}
+              )}
 
               {/* Legend with Day Counts */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 text-[11px] font-mono">
@@ -3227,32 +3707,38 @@ export default function App() {
                     <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                     <span>TRADABLE: Standard 1R</span>
                   </div>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">11 Days</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    {calendarStats.tradable} Days
+                  </span>
                 </div>
                 <div className="p-2 rounded bg-amber-950/30 border border-amber-500/20 text-amber-300 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                     <span>RISKY: Half Risk 0.5R</span>
                   </div>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">4 Days</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    {calendarStats.risky} Days
+                  </span>
                 </div>
                 <div className="p-2 rounded bg-rose-950/30 border border-rose-500/20 text-rose-300 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-rose-400"></span>
                     <span>DONT TRADE: Freeze Desk</span>
                   </div>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">5 Days</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                    {calendarStats.dontTrade} Days
+                  </span>
                 </div>
               </div>
 
               {/* Events list */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
-                {NOVEMBER_EVENTS.filter(ev => calendarFilter === 'ALL' || ev.impact === calendarFilter).map(ev => {
-                  const isToday = isNovember && ev.dayNum === currentCalDay;
-                  const isPast = isNovember && ev.dayNum < currentCalDay;
-                  const isFuture = !isNovember || ev.dayNum > currentCalDay;
-                  const isSelected = ev.dayNum === activeProjectedDay;
-                  const cardRelBadge = getRelativeTimeBadge(ev.dayNum, currentCalDay);
+                {activeCalendarEvents.filter(ev => calendarFilter === 'ALL' || ev.impact === calendarFilter).map(ev => {
+                  const isToday = ev.isoDate === todayManilaIso;
+                  const isPast = diffCalendarDays(ev.isoDate, todayManilaIso) < 0;
+                  const isSelected = ev.isoDate === activeProjectedIsoDate && !isToday;
+                  const isHighlightedCard = isSelected || isToday;
+                  const cardRelBadge = getRelativeTimeBadge(ev.isoDate, todayManilaIso, ev.impact);
 
                   const isTradable = ev.impact === 'TRADABLE';
                   const isRisky = ev.impact === 'RISKY';
@@ -3275,43 +3761,67 @@ export default function App() {
                     ? 'text-amber-300/90'
                     : 'text-rose-300/90';
 
+                  const todayCardTheme = isTradable
+                    ? 'bg-gradient-to-br from-[#0c1d18] via-[#0a1412] to-[#0a0d15] ring-2 ring-emerald-500/60 border border-emerald-500/40 shadow-[0_0_22px_rgba(16,185,129,0.28)]'
+                    : isRisky
+                    ? 'bg-gradient-to-br from-[#1b150b] via-[#141008] to-[#0a0d15] ring-2 ring-amber-500/80 border border-amber-500/90 shadow-[0_0_22px_rgba(245,158,11,0.35)]'
+                    : 'bg-gradient-to-br from-[#1e0c12] via-[#15090e] to-[#0a0d15] ring-2 ring-rose-500/70 border border-rose-500/60 shadow-[0_0_22px_rgba(244,63,94,0.32)]';
+
+                  const todayDayPillClass = isTradable
+                    ? 'text-emerald-300 bg-emerald-500/20 border-emerald-500/40'
+                    : isRisky
+                    ? 'text-amber-300 bg-amber-500/20 border-amber-500/40'
+                    : 'text-rose-300 bg-rose-500/20 border-rose-500/40';
+
+                  const todayNoteDividerClass = isTradable
+                    ? 'border-emerald-500/30'
+                    : isRisky
+                    ? 'border-amber-500/30'
+                    : 'border-rose-500/30';
+
+                  const todayNoteTextClass = isTradable
+                    ? 'text-emerald-300 font-semibold'
+                    : isRisky
+                    ? 'text-amber-300 font-semibold'
+                    : 'text-rose-300 font-semibold';
+
                   let cardBorderClasses = '';
-                  if (isSelected) {
-                    cardBorderClasses = 'p-3.5 rounded-xl bg-[#111622] ring-2 ring-white/60 border-white/70 shadow-[0_0_20px_rgba(255,255,255,0.25)] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative';
-                  } else if (isToday) {
-                    cardBorderClasses = 'p-3.5 rounded-xl bg-gradient-to-br from-[#1b150b] via-[#141008] to-[#0a0d15] ring-2 ring-amber-500/80 border-amber-500/90 shadow-[0_0_22px_rgba(245,158,11,0.35)] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative';
+                  if (isToday) {
+                    cardBorderClasses = `cal-day-card p-3.5 rounded-xl ${todayCardTheme} opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative`;
+                  } else if (isSelected) {
+                    cardBorderClasses = 'cal-day-card p-3.5 rounded-xl bg-[#111622] ring-2 ring-white/60 border-white/70 shadow-[0_0_20px_rgba(255,255,255,0.25)] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between relative';
                   } else if (isPast) {
-                    cardBorderClasses = 'p-3 rounded-xl bg-[#090b10] border border-slate-800/60 opacity-50 hover:opacity-100 transition duration-200 cursor-pointer select-none flex flex-col justify-between';
+                    cardBorderClasses = 'cal-day-card p-3 rounded-xl bg-[#090b10] border border-slate-800/60 opacity-50 hover:opacity-100 transition duration-200 cursor-pointer select-none flex flex-col justify-between';
                   } else {
-                    cardBorderClasses = 'p-3 rounded-xl bg-[#0a0d15] border border-hairline hover:border-white/30 hover:bg-[#0f1422] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between';
+                    cardBorderClasses = 'cal-day-card p-3 rounded-xl bg-[#0a0d15] border border-hairline hover:border-white/30 hover:bg-[#0f1422] opacity-100 transition-all cursor-pointer select-none flex flex-col justify-between';
                   }
 
-                  let dayPillHtml = <span className="font-mono text-xs font-bold text-white px-2 py-0.5 rounded bg-[#131926] border border-hairline">{ev.day}</span>;
-                  let eventsText = <div className="text-xs text-slate-200 font-medium leading-relaxed">{ev.events || ev.event}</div>;
+                  let dayPillHtml = <span className="cal-day-pill font-mono text-xs font-bold text-white px-2 py-0.5 rounded bg-[#131926] border border-hairline">{ev.day}</span>;
+                  let eventsText = <div className="cal-day-events text-xs text-slate-200 font-medium leading-relaxed">{ev.events || ev.event}</div>;
                   let noteRow = (
-                    <div className="mt-2.5 pt-2 border-t border-slate-800/80 text-[11px] text-slate-300 flex items-start gap-1.5">
+                    <div className="cal-day-note-row mt-2.5 pt-2 border-t border-slate-800/80 text-[11px] text-slate-300 flex items-start gap-1.5">
                       <strong className="font-bold text-white shrink-0">NOTE:</strong>
-                      <span className={noteColor}>{ev.directiveNote || ev.directive}</span>
+                      <span className={`cal-day-note-text ${noteColor}`}>{ev.directiveNote || ev.directive}</span>
                     </div>
                   );
 
-                  if (isPast && !isSelected) {
-                    dayPillHtml = <span className="font-mono text-xs font-bold text-slate-400 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">{ev.day}</span>;
+                  if (isPast && !isSelected && !isToday) {
+                    dayPillHtml = <span className="cal-day-pill font-mono text-xs font-bold text-slate-400 px-2 py-0.5 rounded bg-slate-900 border border-slate-800">{ev.day}</span>;
                     badgeStyle = 'bg-slate-900/90 border-slate-800 text-slate-400';
-                    eventsText = <div className="text-xs text-slate-400 font-medium leading-relaxed">{ev.events || ev.event}</div>;
+                    eventsText = <div className="cal-day-events text-xs text-slate-400 font-medium leading-relaxed">{ev.events || ev.event}</div>;
                     noteRow = (
-                      <div className="mt-2.5 pt-2 border-t border-slate-900 text-[11px] text-slate-500 flex items-start gap-1.5">
+                      <div className="cal-day-note-row mt-2.5 pt-2 border-t border-slate-900 text-[11px] text-slate-500 flex items-start gap-1.5">
                         <strong className="font-bold text-slate-400 shrink-0">NOTE:</strong>
-                        <span className="text-slate-400">{ev.directiveNote || ev.directive}</span>
+                        <span className="cal-day-note-text text-slate-400">{ev.directiveNote || ev.directive}</span>
                       </div>
                     );
                   } else if (isToday) {
-                    dayPillHtml = <span className="font-mono text-xs font-bold text-amber-300 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40">{ev.day}</span>;
-                    eventsText = <div className="text-xs text-white font-semibold leading-relaxed">{ev.events || ev.event}</div>;
+                    dayPillHtml = <span className={`cal-day-pill font-mono text-xs font-bold px-2 py-0.5 rounded border ${todayDayPillClass}`}>{ev.day}</span>;
+                    eventsText = <div className="cal-day-events text-xs text-white font-semibold leading-relaxed">{ev.events || ev.event}</div>;
                     noteRow = (
-                      <div className="mt-2.5 pt-2 border-t border-amber-500/30 text-[11px] text-slate-300 flex items-start gap-1.5">
+                      <div className={`cal-day-note-row mt-2.5 pt-2 border-t ${todayNoteDividerClass} text-[11px] text-slate-300 flex items-start gap-1.5`}>
                         <strong className="font-bold text-white shrink-0">NOTE:</strong>
-                        <span className="text-amber-300 font-semibold">{ev.directiveNote || ev.directive}</span>
+                        <span className={`cal-day-note-text ${todayNoteTextClass}`}>{ev.directiveNote || ev.directive}</span>
                       </div>
                     );
                   }
@@ -3319,8 +3829,10 @@ export default function App() {
                   return (
                     <div
                       key={ev.id}
+                      data-cal-impact={ev.impact}
+                      data-cal-highlight={isHighlightedCard ? 'true' : 'false'}
                       onClick={() => {
-                        setSelectedCalendarDayNum(ev.dayNum);
+                        setSelectedCalendarIsoDate(ev.isoDate);
                         playTone(520, 'sine', 0.03);
                       }}
                       title={`Click to inspect directive for ${ev.day}`}
@@ -3331,19 +3843,27 @@ export default function App() {
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {dayPillHtml}
                             {isToday && (
-                              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/60 flex items-center gap-1 shadow-sm">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping inline-block"></span>
+                              <span
+                                data-rel-type="today"
+                                data-cal-impact={ev.impact}
+                                className={`cal-rel-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 shadow-sm ${cardRelBadge.badgeClass}`}
+                              >
+                                <span className={`w-1.5 h-1.5 rounded-full inline-block ${cardRelBadge.dotClass}`}></span>
                                 ● TODAY
                               </span>
                             )}
                             {isSelected && !isToday && (
-                              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${cardRelBadge.badgeClass} flex items-center gap-1`}>
+                              <span
+                                data-rel-type={cardRelBadge.relType}
+                                data-cal-impact={ev.impact}
+                                className={`cal-rel-badge text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${cardRelBadge.badgeClass} flex items-center gap-1`}
+                              >
                                 <span className={`w-1.5 h-1.5 rounded-full ${cardRelBadge.dotClass} inline-block`}></span>
                                 ● {cardRelBadge.text}
                               </span>
                             )}
                           </div>
-                          <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeStyle}`}>
+                          <span className={`cal-status-pill text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeStyle}`}>
                             {statusLabel}
                           </span>
                         </div>

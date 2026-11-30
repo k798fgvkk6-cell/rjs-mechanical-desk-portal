@@ -267,4 +267,224 @@ html.bright-mode body,
   color: #0891b2 !important;
 }
 
+/* ============================================================================
+   CALENDAR SPOTLIGHT BANNER & ACTIVE/TODAY/SELECTED CARDS — LIGHT MODE ONLY
+   ============================================================================ */
+.bright-mode .cal-spotlight-banner {
+  background-image: none !important;
+}
+
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] {
+  background-color: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.18) !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-divider {
+  border-color: #a7f3d0 !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-title,
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-events-label,
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-note-label,
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-note {
+  color: #065f46 !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-events {
+  color: #0f172a !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="TRADABLE"] .cal-spotlight-status-pill {
+  background-color: #d1fae5 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+  box-shadow: none !important;
+}
+
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] {
+  background-color: #fffbeb !important;
+  border-color: #fcd34d !important;
+  box-shadow: 0 6px 20px -4px rgba(245, 158, 11, 0.18) !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-divider {
+  border-color: #fde68a !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-title,
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-events-label,
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-note-label,
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-note {
+  color: #78350f !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-events {
+  color: #0f172a !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="RISKY"] .cal-spotlight-status-pill {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #78350f !important;
+  box-shadow: none !important;
+}
+
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] {
+  background-color: #fef2f2 !important;
+  border-color: #fda4af !important;
+  box-shadow: 0 6px 20px -4px rgba(244, 63, 94, 0.18) !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-divider {
+  border-color: #fecdd3 !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-title,
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-events-label,
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-note-label,
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-note {
+  color: #881337 !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-events {
+  color: #0f172a !important;
+}
+.bright-mode .cal-spotlight-banner[data-cal-impact="DONT_TRADE"] .cal-spotlight-status-pill {
+  background-color: #ffe4e6 !important;
+  border-color: #fda4af !important;
+  color: #881337 !important;
+  box-shadow: none !important;
+}
+
+.bright-mode .cal-spotlight-banner[data-cal-impact="NEUTRAL"] {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+.bright-mode .cal-spotlight-reset-btn {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1) !important;
+}
+.bright-mode .cal-spotlight-reset-btn:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Relative time badges (TODAY / TOMORROW / X DAYS AGO) in Light Mode */
+.bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="TRADABLE"],
+.bright-mode [data-cal-impact="TRADABLE"] .cal-rel-badge[data-rel-type="today"] {
+  background-color: #d1fae5 !important;
+  border-color: #34d399 !important;
+  color: #065f46 !important;
+  box-shadow: none !important;
+}
+.bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="TRADABLE"] > span,
+.bright-mode [data-cal-impact="TRADABLE"] .cal-rel-badge[data-rel-type="today"] > span {
+  background-color: #10b981 !important;
+}
+
+.bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="RISKY"],
+.bright-mode [data-cal-impact="RISKY"] .cal-rel-badge[data-rel-type="today"] {
+  background-color: #fef3c7 !important;
+  border-color: #f59e0b !important;
+  color: #78350f !important;
+  box-shadow: none !important;
+}
+.bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="RISKY"] > span,
+.bright-mode [data-cal-impact="RISKY"] .cal-rel-badge[data-rel-type="today"] > span {
+  background-color: #f59e0b !important;
+}
+
+.bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="DONT_TRADE"],
+.bright-mode [data-cal-impact="DONT_TRADE"] .cal-rel-badge[data-rel-type="today"] {
+  background-color: #ffe4e6 !important;
+  border-color: #fb7185 !important;
+  color: #881337 !important;
+  box-shadow: none !important;
+}
+.bright-mode .cal-rel-badge[data-rel-type="today"][data-cal-impact="DONT_TRADE"] > span,
+.bright-mode [data-cal-impact="DONT_TRADE"] .cal-rel-badge[data-rel-type="today"] > span {
+  background-color: #f43f5e !important;
+}
+
+.bright-mode .cal-rel-badge[data-rel-type="future"] {
+  background-color: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #0369a1 !important;
+  box-shadow: none !important;
+}
+.bright-mode .cal-rel-badge[data-rel-type="past"] {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+/* Highlighted (Selected or Today) Calendar Grid Cards in Light Mode */
+.bright-mode .cal-day-card[data-cal-highlight="true"] {
+  background-image: none !important;
+}
+
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] {
+  background-color: #ecfdf5 !important;
+  border-color: #34d399 !important;
+  --tw-ring-color: rgba(16, 185, 129, 0.35) !important;
+  box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.18) !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-pill,
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-status-pill {
+  background-color: #d1fae5 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-events {
+  color: #0f172a !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-note-row {
+  border-top-color: #a7f3d0 !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-note-row strong,
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="TRADABLE"] .cal-day-note-text {
+  color: #065f46 !important;
+}
+
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] {
+  background-color: #fffbeb !important;
+  border-color: #fbbf24 !important;
+  --tw-ring-color: rgba(245, 158, 11, 0.4) !important;
+  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.18) !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-pill,
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-status-pill {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #78350f !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-events {
+  color: #0f172a !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-note-row {
+  border-top-color: #fde68a !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-note-row strong,
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="RISKY"] .cal-day-note-text {
+  color: #78350f !important;
+}
+
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] {
+  background-color: #fef2f2 !important;
+  border-color: #fb7185 !important;
+  --tw-ring-color: rgba(244, 63, 94, 0.35) !important;
+  box-shadow: 0 4px 14px -2px rgba(244, 63, 94, 0.18) !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-pill,
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-status-pill {
+  background-color: #ffe4e6 !important;
+  border-color: #fda4af !important;
+  color: #881337 !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-events {
+  color: #0f172a !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-note-row {
+  border-top-color: #fecdd3 !important;
+}
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-note-row strong,
+.bright-mode .cal-day-card[data-cal-highlight="true"][data-cal-impact="DONT_TRADE"] .cal-day-note-text {
+  color: #881337 !important;
+}
+
+
 

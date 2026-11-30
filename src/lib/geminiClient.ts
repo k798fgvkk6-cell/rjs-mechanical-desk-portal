@@ -361,6 +361,95 @@ ${JSON.stringify(compactRows)}`;
   }
 }
 
+const DECEMBER_2026_CALENDAR_SCHEDULE: Array<{
+  isoDate: string;
+  day: string;
+  status: string;
+  catalyst: string;
+  note: string;
+}> = [
+  { isoDate: '2026-11-30', day: 'Nov 30', status: 'TRADABLE (1R)', catalyst: '10:45 PM Chicago PMI (Low-impact yellow folder)', note: 'Clean 9:30 PM session. Maintain standard 1:3 RRR.' },
+  { isoDate: '2026-12-01', day: 'Dec 01', status: 'TRADABLE (1R)', catalyst: '10:45 PM Final Mfg PMI, 11:00 PM ISM Mfg PMI & JOLTS Job Openings', note: 'Standard 9:30 PM entry. Maintain 1:3 RRR.' },
+  { isoDate: '2026-12-02', day: 'Dec 02', status: 'TRADABLE (1R)', catalyst: '9:15 PM ADP Non-Farm Employment Change, 11:30 PM Crude Oil Inventories', note: 'Pre-open release clears early. Clean 9:30 PM session.' },
+  { isoDate: '2026-12-03', day: 'Dec 03', status: 'TRADABLE (1R)', catalyst: '9:30 PM Unemployment Claims, 11:00 PM ISM Services PMI', note: 'Standard weekly release. Normal RJS execution.' },
+  { isoDate: '2026-12-04', day: 'Dec 04', status: 'DONT TRADE', catalyst: '9:30 PM Non-Farm Payrolls, Unemployment Rate & Avg Hourly Earnings (3 Red USD Folders)', note: 'STAND DOWN. 3 Red USD Folders colliding at 9:30 PM NY Open.' },
+  { isoDate: '2026-12-07', day: 'Dec 07', status: 'TRADABLE (1R)', catalyst: 'No Major US Data', note: 'Pristine conditions. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-08', day: 'Dec 08', status: 'TRADABLE (1R)', catalyst: '7:00 PM NFIB Small Business Index, 9:15 PM ADP Weekly Employment, 9:30 PM Trade Balance', note: 'Low-impact USD data. Normal 9:30 PM session.' },
+  { isoDate: '2026-12-09', day: 'Dec 09', status: 'RISKY (0.5R)', catalyst: '11:00 PM Existing Home Sales + 3:00 AM FOMC Rate/Projections/Statement/Press Conf (4 Red USD Folders)', note: 'Close all positions before 3:00 AM — 4 Red USD Folders scheduled at 3:00 AM. Half risk (0.5R).' },
+  { isoDate: '2026-12-10', day: 'Dec 10', status: 'RISKY (0.5R)', catalyst: '9:30 PM Core CPI m/m, Core CPI y/y, CPI m/m & CPI y/y (4 Red USD Folders)', note: 'Trade only after 9:30 PM Red Folders clear; watch for 10:30 PM DST aftershock and wait for the correction first before assuming a trend. Half risk (0.5R).' },
+  { isoDate: '2026-12-11', day: 'Dec 11', status: 'TRADABLE (1R)', catalyst: 'No Major US Session Data (2:01 AM 30-y Bond Auction & 3:00 AM Federal Budget clear overnight)', note: 'Clean Friday NY Open. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-14', day: 'Dec 14', status: 'TRADABLE (1R)', catalyst: 'No Major US Data (9:30 PM CAD CPI only)', note: 'Pristine USD conditions. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-15', day: 'Dec 15', status: 'RISKY (0.5R)', catalyst: '9:30 PM Core PPI m/m & PPI m/m (2 Red USD Folders)', note: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).' },
+  { isoDate: '2026-12-16', day: 'Dec 16', status: 'RISKY (0.5R)', catalyst: '9:30 PM Core Retail Sales m/m & Retail Sales m/m (2 Red USD Folders)', note: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).' },
+  { isoDate: '2026-12-17', day: 'Dec 17', status: 'TRADABLE (1R)', catalyst: '9:30 PM Philly Fed Mfg Index, Unemployment Claims & Building Permits; 11:00 PM Pending Home Sales', note: 'Medium-impact USD data. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-18', day: 'Dec 18', status: 'TRADABLE (1R)', catalyst: '11:00 PM Revised UoM Consumer Sentiment & Inflation Expectations', note: 'Late-session sentiment print. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-21', day: 'Dec 21', status: 'TRADABLE (1R)', catalyst: 'No Major US Data', note: 'Pristine conditions. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-22', day: 'Dec 22', status: 'TRADABLE (1R)', catalyst: '9:15 PM ADP Weekly Employment Change, 11:00 PM CB Consumer Confidence', note: 'Low/medium USD releases. Normal 9:30 PM session.' },
+  { isoDate: '2026-12-23', day: 'Dec 23', status: 'RISKY (0.5R)', catalyst: '9:30 PM Core PCE Price Index m/m & Final GDP q/q (2 Red USD Folders)', note: 'Trade only after 9:30 PM Red Folders clear — watch out for the ERROR and CORRECTION move before entering. Half risk (0.5R).' },
+  { isoDate: '2026-12-24', day: 'Dec 24', status: 'RISKY (0.5R)', catalyst: '9:30 PM Unemployment Claims (Christmas Eve early close / thin institutional liquidity)', note: 'Holiday liquidity drain. Half risk & fast 1:1 BE lock.' },
+  { isoDate: '2026-12-25', day: 'Dec 25', status: 'DONT TRADE', catalyst: 'All Day USD Bank Holiday (Christmas Day — US Markets Closed)', note: 'STAND DOWN. Markets closed. Go to sleep.' },
+  { isoDate: '2026-12-28', day: 'Dec 28', status: 'RISKY (0.5R)', catalyst: '9:30 PM Goods Trade Balance & Prelim Wholesale Inventories (Year-end thin holiday volume)', note: 'Post-holiday thin volume. Half risk & fast 1:1 BE lock.' },
+  { isoDate: '2026-12-29', day: 'Dec 29', status: 'TRADABLE (1R)', catalyst: '10:00 PM HPI m/m & S&P/CS Composite-20 HPI y/y', note: 'Low-impact housing data. Standard 1:3 protocol.' },
+  { isoDate: '2026-12-30', day: 'Dec 30', status: 'RISKY (0.5R)', catalyst: '10:45 PM Chicago PMI, 11:30 PM Crude Oil Inventories + 3:00 AM FOMC Meeting Minutes (1 Red USD Folder)', note: 'Close all positions before 3:00 AM — 1 Red USD Folder (FOMC Minutes) at 3:00 AM. Half risk (0.5R).' },
+  { isoDate: '2026-12-31', day: 'Dec 31', status: 'DONT TRADE', catalyst: "9:30 PM Unemployment Claims (New Year's Eve year-end institutional rebalancing & thin liquidity)", note: 'STAND DOWN. Year-end rebalancing & thin liquidity.' },
+  { isoDate: '2027-01-01', day: 'Jan 01', status: 'DONT TRADE', catalyst: "All Day USD Bank Holiday (New Year's Day — US Markets Closed)", note: 'STAND DOWN. Markets closed. Happy New Year!' }
+];
+
+function getManilaCalendarContextString(): string {
+  const now = new Date();
+  let todayIso = '';
+  let weekday = '';
+  let timePht = '';
+  try {
+    const dateParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Manila',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      weekday: 'long',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    }).formatToParts(now);
+    const y = dateParts.find((p) => p.type === 'year')?.value || '2026';
+    const m = dateParts.find((p) => p.type === 'month')?.value || '12';
+    const d = dateParts.find((p) => p.type === 'day')?.value || '01';
+    weekday = dateParts.find((p) => p.type === 'weekday')?.value || '';
+    const hr = dateParts.find((p) => p.type === 'hour')?.value || '';
+    const min = dateParts.find((p) => p.type === 'minute')?.value || '';
+    const dayPeriod = dateParts.find((p) => p.type === 'dayPeriod')?.value || '';
+    todayIso = `${y}-${m}-${d}`;
+    timePht = `${hr}:${min} ${dayPeriod}`.trim();
+  } catch {
+    todayIso = now.toISOString().slice(0, 10);
+  }
+
+  const todayEntry = DECEMBER_2026_CALENDAR_SCHEDULE.find((e) => e.isoDate === todayIso);
+  const isWknd = weekday === 'Saturday' || weekday === 'Sunday';
+  const todayStatusLine = todayEntry
+    ? `TODAY'S ACTIVE CALENDAR DIRECTIVE (${todayEntry.day} / ${todayIso}): ${todayEntry.status} | Catalyst: ${todayEntry.catalyst} | Rule: ${todayEntry.note}`
+    : isWknd
+    ? `TODAY (${todayIso}, ${weekday}): WEEKEND — US Markets Closed. No active trading session; focus on review & study.`
+    : `TODAY (${todayIso}, ${weekday}): Not listed inside active Dec 2026 schedule window; enforce standard Forex Factory Red-Folder & 9:30 PM PHT checklist.`;
+
+  const scheduleLines = DECEMBER_2026_CALENDAR_SCHEDULE.map(
+    (e) => `- ${e.day} (${e.isoDate}): ${e.status} | ${e.catalyst} | ${e.note}`
+  ).join('\n');
+
+  return `\n\nACTIVE TRADING CALENDAR & RISK ASSESSMENT (DECEMBER 2026 – JAN 1, 2027, ALL TIMES IN PHT / ASIA-MANILA):
+Current Manila Date & Time: ${todayIso} (${weekday}${timePht ? `, ${timePht} PHT` : ''})
+${todayStatusLine}
+
+When a student asks whether today or any specific date in December 2026 – Jan 1, 2027 is tradable, give the exact status (TRADABLE 1R / RISKY 0.5R / DONT TRADE), scheduled USD catalyst(s), and exact desk rule:
+- 3:00 AM FOMC Hard Cutoffs (Dec 09 & Dec 30): RISKY (0.5R) — you MUST close all open positions before 3:00 AM PHT.
+- Dec 10 CPI Rule: RISKY (0.5R) — trade only after 9:30 PM Red Folders clear; watch for the 10:30 PM DST aftershock and wait for the correction first before assuming a trend.
+- Post-9:30 PM Error & Correction Rule (Dec 15 PPI, Dec 16 Retail Sales, Dec 23 Core PCE & GDP): RISKY (0.5R) — trade only after 9:30 PM Red Folders clear and watch out for the ERROR and CORRECTION move before entering.
+- Full-Day Stand-Downs (DONT TRADE): Dec 04 (3 Red NFP Folders at 9:30 PM), Dec 25 (Christmas Day Bank Holiday), Dec 31 (NYE institutional rebalancing & thin liquidity), Jan 01 (New Year's Day Bank Holiday).
+
+Full 25-Day Schedule (13 TRADABLE, 8 RISKY, 4 DONT TRADE):
+${scheduleLines}`;
+}
+
 export async function runBrowserDeskAiChat(
   messages: DeskChatMessage[],
   studentContext?: { phase: 1 | 2; isAdmin: boolean }
@@ -384,7 +473,7 @@ export async function runBrowserDeskAiChat(
     throw new Error('Please enter a question for RJS Desk AI.');
   }
 
-  let systemInstruction = DESK_CHAT_SYSTEM_INSTRUCTION;
+  let systemInstruction = DESK_CHAT_SYSTEM_INSTRUCTION + getManilaCalendarContextString();
   if (studentContext && studentContext.phase === 1 && !studentContext.isAdmin) {
     systemInstruction += `\n\nCRITICAL STUDENT PHASE 1 LOCK: The currently logged-in trader is in Phase 1 and has NOT yet unlocked or settled Phase 2. If they ask about Phase 2 rules, swing scaling (Option 1 / Option 2 1:4/1:5 targets), Phase 2 ₱20,000 profit goals, or advanced Phase 2 setups, do NOT reveal Phase 2 details. Politely inform them that Phase 2 protocols are locked until they complete Phase 1, and encourage them to focus entirely on their current Phase 1 checklist (₱10,000 profit goal, 1R standard risk, and 15m breakout + pullback rules).`;
   }
