@@ -98,3 +98,89 @@ export function isPhase2SwingWin(trade: { phase?: 1 | 2; pnl: number; rrr?: stri
   if (!(trade.pnl > 0)) return false;
   return trade.pnl >= 4000 || extractRrrMultiple(trade.rrr) >= 4;
 }
+
+export type DailyChartDirective = 'TRADABLE (1R)' | 'RISKY (0.5R)';
+
+export interface DailyChartRecord {
+  id: string;
+  chart_date: string; // YYYY-MM-DD (Manila PHT date)
+  directive: DailyChartDirective | string;
+  session_note?: string | null;
+  image_url: string;
+  created_by?: string | null;
+  created_at: string;
+}
+
+export const DAILY_CHARTS_BUCKET = 'daily-charts';
+export const DAILY_CHARTS_LOCAL_KEY = 'rjs_daily_charts_local';
+
+export function isSafeImageUrl(url: unknown): url is string {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  if (/^https?:\/\//i.test(trimmed)) return true;
+  if (/^blob:/i.test(trimmed)) return true;
+  // Allow only raster image base64 data URLs (never SVG or HTML)
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(trimmed)) {
+    return true;
+  }
+  return false;
+}
+
+export function getManilaTodayIso(): string {
+  try {
+    const now = new Date();
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Manila',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    });
+    const parts = formatter.formatToParts(now);
+    const y = parseInt(parts.find((p) => p.type === 'year')?.value || '2026', 10);
+    const m = parseInt(parts.find((p) => p.type === 'month')?.value || '12', 10);
+    const d = parseInt(parts.find((p) => p.type === 'day')?.value || '1', 10);
+    return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  } catch {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+}
+
+export function formatIsoDateDisplay(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(isoDate || '').trim());
+  if (!match) return isoDate;
+  const [, yStr, mStr, dStr] = match;
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  const mIdx = Math.max(0, Math.min(11, parseInt(mStr, 10) - 1));
+  return `${monthNames[mIdx]} ${dStr}, ${yStr}`;
+}
+
+export function extractDailyChartStoragePath(imageUrl: unknown): string | null {
+  if (typeof imageUrl !== 'string') return null;
+  const trimmed = imageUrl.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+  try {
+    const parsed = new URL(trimmed);
+    const marker = `/storage/v1/object/public/${DAILY_CHARTS_BUCKET}/`;
+    const signMarker = `/storage/v1/object/sign/${DAILY_CHARTS_BUCKET}/`;
+    const rawIdx = parsed.pathname.indexOf(marker);
+    const signIdx = parsed.pathname.indexOf(signMarker);
+    let relPath = '';
+    if (rawIdx !== -1) {
+      relPath = parsed.pathname.slice(rawIdx + marker.length);
+    } else if (signIdx !== -1) {
+      relPath = parsed.pathname.slice(signIdx + signMarker.length);
+    } else {
+      return null;
+    }
+    const decoded = decodeURIComponent(relPath).replace(/^\/+/, '');
+    if (!decoded || decoded.includes('..')) return null;
+    return decoded;
+  } catch {
+    return null;
+  }
+}

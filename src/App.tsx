@@ -32,13 +32,22 @@ import {
   ClipboardList,
   X,
   Calendar,
-  Sparkles
+  Sparkles,
+  ImagePlus,
+  Image as ImageIcon,
+  RefreshCw
 } from 'lucide-react';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import {
   supabase,
   StudentSession,
   LessonAssignmentRecord,
+  DailyChartRecord,
+  DAILY_CHARTS_BUCKET,
+  DAILY_CHARTS_LOCAL_KEY,
+  isSafeImageUrl,
+  formatIsoDateDisplay,
+  extractDailyChartStoragePath,
   extractCurrentPhase,
   encodeTradePhaseNote,
   decodeTradePhaseAndNote,
@@ -57,6 +66,8 @@ import { LessonAssignmentPanel } from './components/LessonAssignmentPanel';
 import { AdminAssignmentsModal } from './components/AdminAssignmentsModal';
 import { AiTradeReviewCard, AiTradeReviewResult } from './components/AiTradeReviewCard';
 import { AskDeskAiWidget } from './components/AskDeskAiWidget';
+import { AdminDailyChartModal } from './components/AdminDailyChartModal';
+import { DailyChartPopupModal } from './components/DailyChartPopupModal';
 import {
   DEFAULT_TIER_STATS,
   SimulatorDifficulty,
@@ -1245,9 +1256,33 @@ export default function App() {
   const [worksheetModalOpen, setWorksheetModalOpen] = useState<boolean>(false);
   const [adminModalOpen, setAdminModalOpen] = useState<boolean>(false);
   const [adminAssignmentsModalOpen, setAdminAssignmentsModalOpen] = useState<boolean>(false);
+  const [adminDailyChartModalOpen, setAdminDailyChartModalOpen] = useState<boolean>(false);
+  const [dailyChartPrefill, setDailyChartPrefill] = useState<DailyChartRecord | null>(null);
+  const [confirmDeleteBannerChartId, setConfirmDeleteBannerChartId] = useState<string | null>(null);
+  const [deletingDailyChartId, setDeletingDailyChartId] = useState<string | null>(null);
+  const bannerDeleteTimerRef = useRef<number | null>(null);
+  const [confirmDeleteLightboxChart, setConfirmDeleteLightboxChart] = useState<boolean>(false);
   const [pendingAssignmentsCount, setPendingAssignmentsCount] = useState<number>(0);
   const [studentAssignmentsById, setStudentAssignmentsById] = useState<Record<string, LessonAssignmentRecord>>({});
-  const [lightboxState, setLightboxState] = useState<{ urls: string[]; index: number; caption: string } | null>(null);
+  const [dailyCharts, setDailyCharts] = useState<DailyChartRecord[]>(() => {
+    try {
+      const raw = localStorage.getItem(DAILY_CHARTS_LOCAL_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed)
+        ? parsed.filter((c: any) => c && c.id && c.chart_date && isSafeImageUrl(c.image_url))
+        : [];
+    } catch {
+      return [];
+    }
+  });
+  const [activeChartPopup, setActiveChartPopup] = useState<DailyChartRecord | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    urls: string[];
+    index: number;
+    caption: string;
+    dailyChart?: DailyChartRecord;
+  } | null>(null);
   const [adminToast, setAdminToast] = useState<{ id: number; type: 'success' | 'error'; message: string } | null>(null);
   const adminToastTimerRef = useRef<number | null>(null);
 
@@ -1261,9 +1296,20 @@ export default function App() {
     }, 3800);
   };
 
-  const openChartLightbox = (urls: string[], index: number, caption: string) => {
+  const openChartLightbox = (
+    urls: string[],
+    index: number,
+    caption: string,
+    dailyChart?: DailyChartRecord
+  ) => {
     if (!urls || urls.length === 0) return;
-    setLightboxState({ urls, index: Math.max(0, Math.min(index, urls.length - 1)), caption });
+    setConfirmDeleteLightboxChart(false);
+    setLightboxState({
+      urls,
+      index: Math.max(0, Math.min(index, urls.length - 1)),
+      caption,
+      dailyChart
+    });
     playTone(640, 'sine', 0.03);
   };
 
@@ -1812,6 +1858,234 @@ export default function App() {
     };
   }, [isMasterAccount, isAuthenticated]);
 
+  const DAILY_CHART_DISMISS_PREFIX = 'rjs_dismissed_daily_charts_';
+
+  const getDismissedChartIds = (studentId?: string | null): string[] => {
+    if (!studentId) return [];
+    try {
+      const raw = localStorage.getItem(`${DAILY_CHART_DISMISS_PREFIX}${studentId}`);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.map(String) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const markDailyChartDismissed = (studentId: string | null | undefined, chartId: string) => {
+    if (!studentId || !chartId) return;
+    try {
+      const prev = getDismissedChartIds(studentId);
+      const next = Array.from(new Set([...prev, chartId]));
+      localStorage.setItem(`${DAILY_CHART_DISMISS_PREFIX}${studentId}`, JSON.stringify(next));
+    } catch {}
+  };
+
+  const isActiveEnrolledStudentForPopup = (student?: StudentSession | null): boolean => {
+    if (!student || student.is_active === false) return false;
+    if (isMasterOrAdminAccount(student)) return false;
+    const t = String(student.tier || 'phase1').toLowerCase().trim();
+    const gradAt = (student as any).graduated_at;
+    if (t === 'graduate' && gradAt) {
+      const gradMs = new Date(gradAt).getTime();
+      if (Number.isFinite(gradMs)) {
+        const elapsedDays = (Date.now() - gradMs) / (1000 * 60 * 60 * 24);
+        if (elapsedDays >= 30) return false;
+      }
+    }
+    return (
+      t === 'phase1' ||
+      t === 'phase_1' ||
+      t === 'phase2' ||
+      t === 'phase_2' ||
+      t === 'pro' ||
+      t === 'graduate' ||
+      t === 'graduate_pro'
+    );
+  };
+
+  const mergeAndSortDailyCharts = (incoming: DailyChartRecord[], existing: DailyChartRecord[]): DailyChartRecord[] => {
+    const byId = new Map<string, DailyChartRecord>();
+    [...existing, ...incoming].forEach((item) => {
+      if (item && item.id && item.chart_date && isSafeImageUrl(item.image_url)) {
+        byId.set(item.id, item);
+      }
+    });
+    return Array.from(byId.values()).sort((a, b) => {
+      const ta = new Date(a.created_at || 0).getTime();
+      const tb = new Date(b.created_at || 0).getTime();
+      return tb - ta;
+    });
+  };
+
+  const persistDailyChartsLocal = (records: DailyChartRecord[]) => {
+    try {
+      localStorage.setItem(DAILY_CHARTS_LOCAL_KEY, JSON.stringify(records));
+    } catch {}
+  };
+
+  // Latest daily chart per YYYY-MM-DD Manila PHT date
+  const dailyChartsByDate = dailyCharts.reduce<Record<string, DailyChartRecord>>((acc, rec) => {
+    if (rec && rec.chart_date && isSafeImageUrl(rec.image_url) && !acc[rec.chart_date]) {
+      acc[rec.chart_date] = rec;
+    }
+    return acc;
+  }, {});
+
+  // Load & subscribe to Supabase daily_charts (with local fallback persistence)
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const loadDailyChartsFromCloud = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('daily_charts')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(90);
+
+        if (!error && Array.isArray(data)) {
+          const validRows = (data as DailyChartRecord[]).filter(
+            (r) => r && r.id && r.chart_date && isSafeImageUrl(r.image_url)
+          );
+          setDailyCharts((prev) => {
+            const merged = mergeAndSortDailyCharts(validRows, prev);
+            persistDailyChartsLocal(merged);
+            return merged;
+          });
+        }
+      } catch (err) {
+        console.error('Daily charts fetch fallback active:', err);
+      }
+    };
+
+    loadDailyChartsFromCloud();
+
+    const channel = supabase
+      .channel('daily-charts-realtime-feed')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'daily_charts'
+        },
+        (payload) => {
+          if (payload?.eventType === 'DELETE') {
+            const deletedId = (payload?.old as any)?.id;
+            if (deletedId) {
+              setDailyCharts((prev) => {
+                const next = prev.filter((c) => c.id !== deletedId);
+                persistDailyChartsLocal(next);
+                return next;
+              });
+              setActiveChartPopup((prev) => (prev?.id === deletedId ? null : prev));
+              setLightboxState((prev) => (prev?.dailyChart?.id === deletedId ? null : prev));
+            }
+            return;
+          }
+
+          const incoming = (payload?.new || null) as DailyChartRecord | null;
+          if (!incoming || !incoming.id || !incoming.chart_date || !isSafeImageUrl(incoming.image_url)) {
+            return;
+          }
+          setDailyCharts((prev) => {
+            const withoutSameDate = prev.filter(
+              (c) => c.id !== incoming.id && c.chart_date !== incoming.chart_date
+            );
+            const merged = mergeAndSortDailyCharts([incoming], withoutSameDate);
+            persistDailyChartsLocal(merged);
+            return merged;
+          });
+          if (
+            isActiveEnrolledStudentForPopup(currentStudent) &&
+            !getDismissedChartIds(currentStudent?.id).includes(incoming.id)
+          ) {
+            setActiveChartPopup(incoming);
+            playSuccessChime();
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [isAuthenticated, currentStudent?.id]);
+
+  const handleDeleteDailyChart = async (chart: DailyChartRecord) => {
+    if (!isMasterAccount || deletingDailyChartId) return;
+    setDeletingDailyChartId(chart.id);
+    playTone(400, 'sine', 0.05);
+
+    try {
+      const storagePath = extractDailyChartStoragePath(chart.image_url);
+      if (storagePath) {
+        try {
+          await supabase.storage.from(DAILY_CHARTS_BUCKET).remove([storagePath]);
+        } catch (storageErr) {
+          console.error('Daily chart storage cleanup fallback:', storageErr);
+        }
+      }
+
+      if (!String(chart.id).startsWith('local_chart_')) {
+        try {
+          await supabase.from('daily_charts').delete().eq('id', chart.id);
+        } catch (dbErr) {
+          console.error('Daily chart DB delete fallback:', dbErr);
+        }
+      }
+
+      setDailyCharts((prev) => {
+        const next = prev.filter((c) => c.id !== chart.id);
+        persistDailyChartsLocal(next);
+        return next;
+      });
+      setActiveChartPopup((prev) => (prev?.id === chart.id ? null : prev));
+      setLightboxState((prev) => (prev?.dailyChart?.id === chart.id ? null : prev));
+      setConfirmDeleteBannerChartId(null);
+      setConfirmDeleteLightboxChart(false);
+      playSuccessChime();
+      showAdminToast('success', `Deleted daily chart for ${formatIsoDateDisplay(chart.chart_date)}.`);
+    } catch (err: any) {
+      console.error('Failed to delete daily chart:', err);
+      playErrorTone();
+      showAdminToast('error', err?.message || 'Unable to delete daily chart.');
+    } finally {
+      setDeletingDailyChartId(null);
+    }
+  };
+
+  const handleOpenReplaceDailyChart = (chart: DailyChartRecord) => {
+    if (!isMasterAccount) return;
+    setConfirmDeleteBannerChartId(null);
+    setConfirmDeleteLightboxChart(false);
+    setLightboxState(null);
+    setDailyChartPrefill(chart);
+    setAdminDailyChartModalOpen(true);
+    playTone(600, 'sine', 0.04);
+  };
+
+  const triggerBannerChartDelete = (chart: DailyChartRecord) => {
+    if (confirmDeleteBannerChartId === chart.id) {
+      if (bannerDeleteTimerRef.current) {
+        window.clearTimeout(bannerDeleteTimerRef.current);
+        bannerDeleteTimerRef.current = null;
+      }
+      handleDeleteDailyChart(chart);
+      return;
+    }
+    setConfirmDeleteBannerChartId(chart.id);
+    if (bannerDeleteTimerRef.current) {
+      window.clearTimeout(bannerDeleteTimerRef.current);
+    }
+    bannerDeleteTimerRef.current = window.setTimeout(() => {
+      setConfirmDeleteBannerChartId(null);
+      bannerDeleteTimerRef.current = null;
+    }, 4000);
+    playTone(460, 'sine', 0.03);
+  };
+
   // Immediately clear restrictions and activate Phase 2 lessons when student tier unlocks Phase 2
   useEffect(() => {
     if (isPhase2Unlocked) {
@@ -2039,6 +2313,11 @@ export default function App() {
     setTierRestrictedNotice(null);
     setAdminModalOpen(false);
     setAdminAssignmentsModalOpen(false);
+    setAdminDailyChartModalOpen(false);
+    setDailyChartPrefill(null);
+    setConfirmDeleteBannerChartId(null);
+    setConfirmDeleteLightboxChart(false);
+    setActiveChartPopup(null);
     setPendingAssignmentsCount(0);
     setStudentAssignmentsById({});
     setLightboxState(null);
@@ -2248,6 +2527,37 @@ export default function App() {
   const activeProjectedIsoDate = selectedCalendarIsoDate !== null ? selectedCalendarIsoDate : todayManilaIso;
   const activeDisplayedEvent = activeCalendarEvents.find(e => e.isoDate === activeProjectedIsoDate);
   const todayInActiveSchedule = activeCalendarEvents.some(e => e.isoDate === todayManilaIso);
+
+  // Trigger center-screen pop-up on login / portal load if today's chart is not dismissed yet
+  useEffect(() => {
+    if (!isAuthenticated || !currentStudent) return;
+    if (!isActiveEnrolledStudentForPopup(currentStudent)) return;
+    const todayChart = dailyChartsByDate[todayManilaIso];
+    if (!todayChart || !isSafeImageUrl(todayChart.image_url)) return;
+    if (getDismissedChartIds(currentStudent.id).includes(todayChart.id)) return;
+    setActiveChartPopup((prev) => (prev?.id === todayChart.id ? prev : todayChart));
+  }, [isAuthenticated, currentStudent?.id, currentStudent?.tier, currentStudent?.is_active, dailyCharts, todayManilaIso]);
+
+  const handleDismissChartPopup = (chart: DailyChartRecord) => {
+    markDailyChartDismissed(currentStudent?.id, chart.id);
+    setActiveChartPopup(null);
+    playTone(500, 'sine', 0.04);
+  };
+
+  const handleViewTodaysChartFromPopup = (chart: DailyChartRecord) => {
+    markDailyChartDismissed(currentStudent?.id, chart.id);
+    setActiveChartPopup(null);
+    setActiveTab('defense');
+    const isNovArchived = chart.chart_date.startsWith('2026-11') && chart.chart_date !== '2026-11-30';
+    setCalendarMonth(isNovArchived ? 'nov2026' : 'dec2026');
+    setSelectedCalendarIsoDate(chart.chart_date);
+    openChartLightbox(
+      [chart.image_url],
+      0,
+      `${formatIsoDateDisplay(chart.chart_date)} — RJS Daily Chart (${chart.directive})`,
+      chart
+    );
+  };
 
   const diffCalendarDays = (targetIso: string, referenceIso: string) => {
     const [ty, tm, td] = targetIso.split('-').map(Number);
@@ -3258,6 +3568,20 @@ export default function App() {
                     {pendingAssignmentsCount}
                   </span>
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDailyChartPrefill(null);
+                    setAdminDailyChartModalOpen(true);
+                    playTone(620, 'sine', 0.04);
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/25 hover:border-amber-400 font-mono text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  title="Master Admin: Upload & Publish Today's Tradable-Day Chart"
+                >
+                  <ImagePlus className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>ADMIN: DAILY CHART</span>
+                </button>
               </>
             )}
 
@@ -3600,6 +3924,105 @@ export default function App() {
                           {activeDisplayedEvent.directiveNote || activeDisplayedEvent.directive}
                         </span>
                       </div>
+
+                      {(() => {
+                        const bannerChart = dailyChartsByDate[activeDisplayedEvent.isoDate];
+                        if (!bannerChart || !isSafeImageUrl(bannerChart.image_url)) return null;
+                        const isChartRisky = String(bannerChart.directive || '').toUpperCase().includes('RISKY');
+                        const isConfirmingBannerDel = confirmDeleteBannerChartId === bannerChart.id;
+                        const isDeletingThis = deletingDailyChartId === bannerChart.id;
+                        return (
+                          <div
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openChartLightbox(
+                                [bannerChart.image_url],
+                                0,
+                                `${activeDisplayedEvent.fullDateLabel} — RJS Daily Chart (${bannerChart.directive})`,
+                                bannerChart
+                              );
+                            }}
+                            className="mt-3 pt-3 border-t border-hairline"
+                          >
+                            <div className="rounded-xl border border-emerald-500/35 bg-[#070a12]/90 overflow-hidden hover:border-emerald-400 transition-all">
+                              <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-hairline bg-[#0a0d15]">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <ImageIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                                  <span className="text-[11px] font-mono font-bold text-white uppercase tracking-wider">
+                                    {isProjectingToday ? "TODAY'S RJS CHART" : 'RJS DAILY CHART'}
+                                  </span>
+                                  <span
+                                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                                      isChartRisky
+                                        ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                                        : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                    }`}
+                                  >
+                                    {bannerChart.directive}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold">
+                                    <Maximize2 className="w-3 h-3" />
+                                    <span>Click to Expand Fullscreen</span>
+                                  </span>
+                                  {isMasterAccount && (
+                                    <>
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleOpenReplaceDailyChart(bannerChart);
+                                        }}
+                                        disabled={isDeletingThis}
+                                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 font-mono text-[10px] font-bold cursor-pointer disabled:opacity-50"
+                                        title="Replace this daily chart"
+                                      >
+                                        <RefreshCw className="w-3 h-3" />
+                                        <span>REPLACE</span>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          triggerBannerChartDelete(bannerChart);
+                                        }}
+                                        disabled={isDeletingThis}
+                                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border font-mono text-[10px] font-bold cursor-pointer disabled:opacity-50 ${
+                                          isConfirmingBannerDel
+                                            ? 'bg-rose-600 border-rose-400 text-white'
+                                            : 'bg-rose-950/40 border-rose-500/45 hover:bg-rose-600 hover:text-white text-rose-300'
+                                        }`}
+                                        title="Delete this daily chart"
+                                      >
+                                        {isDeletingThis ? (
+                                          <Loader2 className="w-3 h-3 animate-spin" />
+                                        ) : (
+                                          <Trash2 className="w-3 h-3" />
+                                        )}
+                                        <span>{isConfirmingBannerDel ? 'CONFIRM?' : 'DELETE'}</span>
+                                      </button>
+                                    </>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="bg-slate-950/75 p-2 flex items-center justify-center">
+                                <img
+                                  src={bannerChart.image_url}
+                                  alt={`RJS Daily Chart for ${activeDisplayedEvent.fullDateLabel}`}
+                                  className="w-full max-h-64 object-contain rounded-lg"
+                                />
+                              </div>
+                              {bannerChart.session_note && (
+                                <div className="px-3 py-2 border-t border-hairline bg-[#0a0d15] text-[11px] font-mono text-slate-300">
+                                  <strong className="text-emerald-400">DESK NOTE:</strong>{' '}
+                                  <span>{bannerChart.session_note}</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
                 );
@@ -3667,6 +4090,92 @@ export default function App() {
                       <strong className="font-bold text-white shrink-0">NOTE:</strong>
                       <span className="text-amber-300">Weekly review &amp; study protocol. Terminal locked.</span>
                     </div>
+                    {(() => {
+                      const todayFallbackChart = dailyChartsByDate[todayManilaIso];
+                      if (!todayFallbackChart || !isSafeImageUrl(todayFallbackChart.image_url)) return null;
+                      const isConfirmingBannerDel = confirmDeleteBannerChartId === todayFallbackChart.id;
+                      const isDeletingThis = deletingDailyChartId === todayFallbackChart.id;
+                      return (
+                        <div
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openChartLightbox(
+                              [todayFallbackChart.image_url],
+                              0,
+                              `${formattedTodayDateString} — RJS Daily Chart (${todayFallbackChart.directive})`,
+                              todayFallbackChart
+                            );
+                          }}
+                          className="mt-3 pt-3 border-t border-hairline"
+                        >
+                          <div className="rounded-xl border border-emerald-500/35 bg-[#070a12]/90 overflow-hidden hover:border-emerald-400 transition-all">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-hairline bg-[#0a0d15]">
+                              <span className="text-[11px] font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                                <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
+                                <span>TODAY&apos;S RJS CHART ({todayFallbackChart.directive})</span>
+                              </span>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold">
+                                  <Maximize2 className="w-3 h-3" />
+                                  <span>Click to Expand Fullscreen</span>
+                                </span>
+                                {isMasterAccount && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleOpenReplaceDailyChart(todayFallbackChart);
+                                      }}
+                                      disabled={isDeletingThis}
+                                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 font-mono text-[10px] font-bold cursor-pointer disabled:opacity-50"
+                                      title="Replace this daily chart"
+                                    >
+                                      <RefreshCw className="w-3 h-3" />
+                                      <span>REPLACE</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        triggerBannerChartDelete(todayFallbackChart);
+                                      }}
+                                      disabled={isDeletingThis}
+                                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border font-mono text-[10px] font-bold cursor-pointer disabled:opacity-50 ${
+                                        isConfirmingBannerDel
+                                          ? 'bg-rose-600 border-rose-400 text-white'
+                                          : 'bg-rose-950/40 border-rose-500/45 hover:bg-rose-600 hover:text-white text-rose-300'
+                                      }`}
+                                      title="Delete this daily chart"
+                                    >
+                                      {isDeletingThis ? (
+                                        <Loader2 className="w-3 h-3 animate-spin" />
+                                      ) : (
+                                        <Trash2 className="w-3 h-3" />
+                                      )}
+                                      <span>{isConfirmingBannerDel ? 'CONFIRM?' : 'DELETE'}</span>
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            <div className="bg-slate-950/75 p-2 flex items-center justify-center">
+                              <img
+                                src={todayFallbackChart.image_url}
+                                alt={`RJS Daily Chart for ${formattedTodayDateString}`}
+                                className="w-full max-h-64 object-contain rounded-lg"
+                              />
+                            </div>
+                            {todayFallbackChart.session_note && (
+                              <div className="px-3 py-2 border-t border-hairline bg-[#0a0d15] text-[11px] font-mono text-slate-300">
+                                <strong className="text-emerald-400">DESK NOTE:</strong>{' '}
+                                <span>{todayFallbackChart.session_note}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               ) : (
@@ -3696,6 +4205,92 @@ export default function App() {
                       <strong className="font-bold text-white shrink-0">NOTE:</strong>
                       <span className="text-slate-300">STANDBY — Follow standard desk risk protocols.</span>
                     </div>
+                    {(() => {
+                      const todayFallbackChart = dailyChartsByDate[todayManilaIso];
+                      if (!todayFallbackChart || !isSafeImageUrl(todayFallbackChart.image_url)) return null;
+                      const isConfirmingBannerDel = confirmDeleteBannerChartId === todayFallbackChart.id;
+                      const isDeletingThis = deletingDailyChartId === todayFallbackChart.id;
+                      return (
+                        <div
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openChartLightbox(
+                              [todayFallbackChart.image_url],
+                              0,
+                              `${formattedTodayDateString} — RJS Daily Chart (${todayFallbackChart.directive})`,
+                              todayFallbackChart
+                            );
+                          }}
+                          className="mt-3 pt-3 border-t border-hairline"
+                        >
+                          <div className="rounded-xl border border-emerald-500/35 bg-[#070a12]/90 overflow-hidden hover:border-emerald-400 transition-all">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-hairline bg-[#0a0d15]">
+                              <span className="text-[11px] font-mono font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                                <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
+                                <span>TODAY&apos;S RJS CHART ({todayFallbackChart.directive})</span>
+                              </span>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold">
+                                  <Maximize2 className="w-3 h-3" />
+                                  <span>Click to Expand Fullscreen</span>
+                                </span>
+                                {isMasterAccount && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleOpenReplaceDailyChart(todayFallbackChart);
+                                      }}
+                                      disabled={isDeletingThis}
+                                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 font-mono text-[10px] font-bold cursor-pointer disabled:opacity-50"
+                                      title="Replace this daily chart"
+                                    >
+                                      <RefreshCw className="w-3 h-3" />
+                                      <span>REPLACE</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        triggerBannerChartDelete(todayFallbackChart);
+                                      }}
+                                      disabled={isDeletingThis}
+                                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border font-mono text-[10px] font-bold cursor-pointer disabled:opacity-50 ${
+                                        isConfirmingBannerDel
+                                          ? 'bg-rose-600 border-rose-400 text-white'
+                                          : 'bg-rose-950/40 border-rose-500/45 hover:bg-rose-600 hover:text-white text-rose-300'
+                                      }`}
+                                      title="Delete this daily chart"
+                                    >
+                                      {isDeletingThis ? (
+                                        <Loader2 className="w-3 h-3 animate-spin" />
+                                      ) : (
+                                        <Trash2 className="w-3 h-3" />
+                                      )}
+                                      <span>{isConfirmingBannerDel ? 'CONFIRM?' : 'DELETE'}</span>
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            <div className="bg-slate-950/75 p-2 flex items-center justify-center">
+                              <img
+                                src={todayFallbackChart.image_url}
+                                alt={`RJS Daily Chart for ${formattedTodayDateString}`}
+                                className="w-full max-h-64 object-contain rounded-lg"
+                              />
+                            </div>
+                            {todayFallbackChart.session_note && (
+                              <div className="px-3 py-2 border-t border-hairline bg-[#0a0d15] text-[11px] font-mono text-slate-300">
+                                <strong className="text-emerald-400">DESK NOTE:</strong>{' '}
+                                <span>{todayFallbackChart.session_note}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               )}
@@ -3826,6 +4421,9 @@ export default function App() {
                     );
                   }
 
+                  const evChart = dailyChartsByDate[ev.isoDate];
+                  const hasUploadedChart = Boolean(evChart && isSafeImageUrl(evChart.image_url));
+
                   return (
                     <div
                       key={ev.id}
@@ -3833,9 +4431,22 @@ export default function App() {
                       data-cal-highlight={isHighlightedCard ? 'true' : 'false'}
                       onClick={() => {
                         setSelectedCalendarIsoDate(ev.isoDate);
-                        playTone(520, 'sine', 0.03);
+                        if (hasUploadedChart && evChart) {
+                          openChartLightbox(
+                            [evChart.image_url],
+                            0,
+                            `${ev.fullDateLabel} — RJS Daily Chart (${evChart.directive})`,
+                            evChart
+                          );
+                        } else {
+                          playTone(520, 'sine', 0.03);
+                        }
                       }}
-                      title={`Click to inspect directive for ${ev.day}`}
+                      title={
+                        hasUploadedChart
+                          ? `Click to view uploaded RJS chart for ${ev.day}`
+                          : `Click to inspect directive for ${ev.day}`
+                      }
                       className={cardBorderClasses}
                     >
                       <div>
@@ -3863,9 +4474,17 @@ export default function App() {
                               </span>
                             )}
                           </div>
-                          <span className={`cal-status-pill text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeStyle}`}>
-                            {statusLabel}
-                          </span>
+                          <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+                            {hasUploadedChart && (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
+                                <ImageIcon className="w-2.5 h-2.5 shrink-0" />
+                                <span>VIEW CHART</span>
+                              </span>
+                            )}
+                            <span className={`cal-status-pill text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeStyle}`}>
+                              {statusLabel}
+                            </span>
+                          </div>
                         </div>
                         {eventsText}
                       </div>
@@ -5593,16 +6212,66 @@ export default function App() {
         />
       )}
 
+      {/* ADMIN-ONLY: DAILY CHART PUBLISHER MODAL (STRICTLY MASTER ACCOUNT) */}
+      {isMasterAccount && (
+        <AdminDailyChartModal
+          isOpen={adminDailyChartModalOpen}
+          onClose={() => {
+            setAdminDailyChartModalOpen(false);
+            setDailyChartPrefill(null);
+          }}
+          adminName={currentStudent?.full_name || 'Ryan Jade (Master)'}
+          dailyCharts={dailyCharts}
+          prefillChart={dailyChartPrefill}
+          onPublished={(chart) => {
+            setDailyCharts((prev) => {
+              const withoutSameDate = prev.filter((c) => c.chart_date !== chart.chart_date);
+              const merged = mergeAndSortDailyCharts([chart], withoutSameDate);
+              persistDailyChartsLocal(merged);
+              return merged;
+            });
+            // Switch calendar month & focus newly published chart date so Admin sees it immediately in preview
+            const isNovArchived = chart.chart_date.startsWith('2026-11') && chart.chart_date !== '2026-11-30';
+            setCalendarMonth(isNovArchived ? 'nov2026' : 'dec2026');
+            setSelectedCalendarIsoDate(chart.chart_date);
+          }}
+          onDeleteChart={handleDeleteDailyChart}
+          onToast={showAdminToast}
+          onPlaySuccess={playSuccessChime}
+          onPlayError={playErrorTone}
+          onPlayTone={playTone}
+          onOpenLightbox={openChartLightbox}
+        />
+      )}
+
+      {/* STUDENT CENTER-SCREEN DAILY CHART NOTIFICATION POP-UP */}
+      <DailyChartPopupModal
+        chart={activeChartPopup}
+        onViewTodaysChart={handleViewTodaysChartFromPopup}
+        onDismissUpdated={handleDismissChartPopup}
+        onZoomImage={(chart) =>
+          openChartLightbox(
+            [chart.image_url],
+            0,
+            `${formatIsoDateDisplay(chart.chart_date)} — RJS Daily Chart (${chart.directive})`,
+            chart
+          )
+        }
+      />
+
       {/* FULL-SCREEN CHART SCREENSHOT LIGHTBOX ZOOM */}
       {lightboxState && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setLightboxState(null);
+            if (e.target === e.currentTarget) {
+              setConfirmDeleteLightboxChart(false);
+              setLightboxState(null);
+            }
           }}
         >
           <div className="max-w-6xl w-full flex flex-col gap-3 max-h-[94vh]">
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#0e131e] border border-hairline">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#0e131e] border border-hairline">
               <div className="text-xs font-mono font-bold text-white truncate">
                 {lightboxState.caption}
                 {lightboxState.urls.length > 1 && (
@@ -5611,7 +6280,61 @@ export default function App() {
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                {isMasterAccount && lightboxState.dailyChart && (
+                  <>
+                    <button
+                      type="button"
+                      disabled={deletingDailyChartId === lightboxState.dailyChart.id}
+                      onClick={() => handleOpenReplaceDailyChart(lightboxState.dailyChart!)}
+                      className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-amber-300 font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      title="Replace this daily chart"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>REPLACE</span>
+                    </button>
+
+                    {confirmDeleteLightboxChart ? (
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={deletingDailyChartId === lightboxState.dailyChart.id}
+                          onClick={() => handleDeleteDailyChart(lightboxState.dailyChart!)}
+                          className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 border border-rose-400 text-white font-mono text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        >
+                          {deletingDailyChartId === lightboxState.dailyChart.id ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Trash2 className="w-3.5 h-3.5" />
+                          )}
+                          <span>CONFIRM DELETE</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteLightboxChart(false)}
+                          className="px-2 py-1 rounded-lg bg-[#070a12] border border-hairline text-slate-300 hover:text-white font-mono text-xs cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={deletingDailyChartId === lightboxState.dailyChart.id}
+                        onClick={() => {
+                          setConfirmDeleteLightboxChart(true);
+                          playTone(460, 'sine', 0.03);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-rose-950/40 border border-rose-500/45 hover:bg-rose-600 hover:text-white text-rose-300 font-mono text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        title="Delete this daily chart"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>DELETE</span>
+                      </button>
+                    )}
+                  </>
+                )}
+
                 {lightboxState.urls.length > 1 && (
                   <>
                     <button
@@ -5650,7 +6373,10 @@ export default function App() {
                 )}
                 <button
                   type="button"
-                  onClick={() => setLightboxState(null)}
+                  onClick={() => {
+                    setConfirmDeleteLightboxChart(false);
+                    setLightboxState(null);
+                  }}
                   className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 cursor-pointer"
                   aria-label="Close Lightbox"
                 >
