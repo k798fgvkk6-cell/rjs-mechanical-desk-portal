@@ -35,7 +35,8 @@ import {
   Sparkles,
   ImagePlus,
   Image as ImageIcon,
-  RefreshCw
+  RefreshCw,
+  BookOpen
 } from 'lucide-react';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import {
@@ -51,7 +52,13 @@ import {
   extractCurrentPhase,
   encodeTradePhaseNote,
   decodeTradePhaseAndNote,
-  isPhase2SwingWin
+  isPhase2SwingWin,
+  LessonModuleId,
+  ModuleQuizProgressRecord,
+  ModuleQuizProgressMap,
+  loadLocalModuleQuizProgress,
+  saveLocalModuleQuizProgress,
+  mergeModuleQuizProgressMaps
 } from './lib/supabase';
 import {
   GeminiKeyRequiredError,
@@ -68,6 +75,12 @@ import { AiTradeReviewCard, AiTradeReviewResult } from './components/AiTradeRevi
 import { AskDeskAiWidget } from './components/AskDeskAiWidget';
 import { AdminDailyChartModal } from './components/AdminDailyChartModal';
 import { DailyChartPopupModal } from './components/DailyChartPopupModal';
+import { LessonModulePanel } from './components/LessonModulePanel';
+import {
+  LESSON_MODULES_BY_ID,
+  LESSON_MODULES_BY_PARENT_ID,
+  LessonModuleConfig
+} from './data/lessonModulesData';
 import {
   DEFAULT_TIER_STATS,
   SimulatorDifficulty,
@@ -1248,6 +1261,9 @@ export default function App() {
   // Video Vault & Curriculum & Tier Gating
   const [curriculumPhase, setCurriculumPhase] = useState<number>(1);
   const [activeLesson, setActiveLesson] = useState<LessonItem>(PHASE_1_LESSONS[0]);
+  const [activeLessonModuleId, setActiveLessonModuleId] = useState<LessonModuleId | null>(null);
+  const [moduleQuizProgress, setModuleQuizProgress] = useState<ModuleQuizProgressMap>({});
+  const [isSavingModuleProgress, setIsSavingModuleProgress] = useState<boolean>(false);
   const [unlockedKeywords, setUnlockedKeywords] = useState<string[]>([]);
   const [inputKeyword, setInputKeyword] = useState<string>('');
   const [keywordFeedback, setKeywordFeedback] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
@@ -1525,6 +1541,7 @@ export default function App() {
               extractQuizProgressFromCloud(student.unlocked_lessons)
             )
           );
+          setModuleQuizProgress(loadLocalModuleQuizProgress(student.id));
           // Load cached trades recalculated dynamically, then refresh from Supabase
           try {
             const cachedTrades = localStorage.getItem(TRADES_STORAGE_KEY);
@@ -2066,6 +2083,108 @@ export default function App() {
     playTone(600, 'sine', 0.04);
   };
 
+  // Load & sync per-student Phase 1 Module Quiz progress from Supabase `public.module_quiz_progress`
+  useEffect(() => {
+    const sid = currentStudent?.id;
+    if (!isAuthenticated || !sid) return;
+
+    const localInit = loadLocalModuleQuizProgress(sid);
+    setModuleQuizProgress(localInit);
+
+    let cancelled = false;
+    supabase
+      .from('module_quiz_progress')
+      .select('id, student_id, module_id, attempt_count, best_score, latest_score, passed, updated_at')
+      .eq('student_id', sid)
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (!error && Array.isArray(data)) {
+          setModuleQuizProgress((prev) => {
+            const merged = mergeModuleQuizProgressMaps(
+              prev,
+              data as ModuleQuizProgressRecord[]
+            );
+            saveLocalModuleQuizProgress(sid, merged);
+            return merged;
+          });
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, currentStudent?.id]);
+
+  const handleSubmitModuleQuizAttempt = async (
+    moduleId: LessonModuleId,
+    scorePercent: number,
+    _correctCount: number,
+    passedThisAttempt: boolean
+  ) => {
+    const sid = currentStudent?.id || 'guest';
+    const existing = moduleQuizProgress[moduleId];
+    const nextAttemptCount = (existing?.attempt_count || 0) + 1;
+    const nextBestScore = Math.max(existing?.best_score || 0, scorePercent);
+    const nextPassed = Boolean(existing?.passed || passedThisAttempt);
+    const nowIso = new Date().toISOString();
+
+    const updatedRecord: ModuleQuizProgressRecord = {
+      ...(existing?.id ? { id: existing.id } : {}),
+      student_id: sid,
+      module_id: moduleId,
+      attempt_count: nextAttemptCount,
+      best_score: nextBestScore,
+      latest_score: scorePercent,
+      passed: nextPassed,
+      updated_at: nowIso
+    };
+
+    const nextMap: ModuleQuizProgressMap = {
+      ...moduleQuizProgress,
+      [moduleId]: updatedRecord
+    };
+
+    setModuleQuizProgress(nextMap);
+    saveLocalModuleQuizProgress(sid, nextMap);
+
+    if (!currentStudent?.id) return;
+
+    setIsSavingModuleProgress(true);
+    try {
+      const { data, error } = await supabase
+        .from('module_quiz_progress')
+        .upsert(
+          {
+            student_id: currentStudent.id,
+            module_id: moduleId,
+            attempt_count: nextAttemptCount,
+            best_score: nextBestScore,
+            latest_score: scorePercent,
+            passed: nextPassed,
+            updated_at: nowIso
+          },
+          { onConflict: 'student_id,module_id' }
+        )
+        .select('id, student_id, module_id, attempt_count, best_score, latest_score, passed, updated_at')
+        .maybeSingle();
+
+      if (!error && data) {
+        setModuleQuizProgress((prev) => {
+          const synced: ModuleQuizProgressMap = {
+            ...prev,
+            [moduleId]: data as ModuleQuizProgressRecord
+          };
+          saveLocalModuleQuizProgress(currentStudent.id, synced);
+          return synced;
+        });
+      }
+    } catch (err) {
+      console.error('Module quiz progress sync fallback active:', err);
+    } finally {
+      setIsSavingModuleProgress(false);
+    }
+  };
+
   const triggerBannerChartDelete = (chart: DailyChartRecord) => {
     if (confirmDeleteBannerChartId === chart.id) {
       if (bannerDeleteTimerRef.current) {
@@ -2283,6 +2402,8 @@ export default function App() {
 
       setCurriculumPhase(1);
       setActiveLesson(PHASE_1_LESSONS[0]);
+      setActiveLessonModuleId(null);
+      setModuleQuizProgress(loadLocalModuleQuizProgress(student.id));
 
       await loadStudentTrades(student.id);
       playSuccessChime();
@@ -2307,6 +2428,8 @@ export default function App() {
     setCurrentStudent(null);
     setUnlockedKeywords([]);
     setQuizProgress({ passedSections: [], bestScores: {} });
+    setActiveLessonModuleId(null);
+    setModuleQuizProgress({});
     setTrades([]);
     setPasscodeKey('');
     setAuthError(false);
@@ -2367,6 +2490,7 @@ export default function App() {
       setCurriculumPhase(1);
       if (activeLesson.phase !== 1) {
         setActiveLesson(PHASE_1_LESSONS[0]);
+        setActiveLessonModuleId(null);
       }
       setInputKeyword('');
       setKeywordFeedback(null);
@@ -2387,6 +2511,7 @@ export default function App() {
       setTierRestrictedNotice(null);
       setCurriculumPhase(2);
       setActiveLesson(PHASE_2_LESSONS[0]);
+      setActiveLessonModuleId(null);
       setInputKeyword('');
       setKeywordFeedback(null);
       playTone(500, 'sine', 0.03);
@@ -2412,6 +2537,7 @@ export default function App() {
       setTierRestrictedNotice(null);
       setCurriculumPhase(3);
       setActiveLesson(PRO_ARCHIVES_LESSONS[0]);
+      setActiveLessonModuleId(null);
       setInputKeyword('');
       setKeywordFeedback(null);
       playTone(500, 'sine', 0.03);
@@ -2711,10 +2837,32 @@ export default function App() {
 
     setAccessDeniedAlert(null);
     setActiveLesson(lesson);
+    setActiveLessonModuleId(null);
     setInputKeyword('');
     setKeywordFeedback(null);
     setIsPlaying(false);
     playTone(620, 'sine', 0.04);
+  };
+
+  const handleSelectModule = (parentLesson: LessonItem, moduleCfg: LessonModuleConfig) => {
+    const isUnlocked = isLessonUnlocked(parentLesson, PHASE_1_LESSONS, unlockedKeywords);
+    if (!isUnlocked) {
+      playErrorTone();
+      const alertMsg =
+        "ACCESS DENIED // Validate the previous lesson's secret keyword to unlock this module.";
+      setAccessDeniedAlert(alertMsg);
+      setKeywordFeedback({
+        type: 'error',
+        msg: alertMsg
+      });
+      return;
+    }
+
+    setAccessDeniedAlert(null);
+    setActiveLesson(parentLesson);
+    setActiveLessonModuleId(moduleCfg.id);
+    setIsPlaying(false);
+    playTone(660, 'sine', 0.04);
   };
 
   const handleValidateKeyword = async () => {
@@ -4867,49 +5015,124 @@ export default function App() {
                         }`}
                       >
                         {currentPhaseLessons.map(lesson => {
-                          const isCurrent = lesson.id === activeLesson.id;
+                          const isCurrent = lesson.id === activeLesson.id && !activeLessonModuleId;
                           const isVerified = unlockedKeywords.includes(lesson.id);
                           const isUnlocked = isLessonUnlocked(lesson, currentPhaseLessons, unlockedKeywords);
                           const isLocked = !isUnlocked;
 
+                          const alignedModule =
+                            lesson.phase === 1
+                              ? LESSON_MODULES_BY_PARENT_ID[lesson.id]
+                              : undefined;
+                          const modProgress = alignedModule
+                            ? moduleQuizProgress[alignedModule.id]
+                            : undefined;
+                          const isModuleSelected =
+                            Boolean(alignedModule) &&
+                            activeLessonModuleId === alignedModule?.id &&
+                            curriculumPhase === 1;
+                          const isModulePassed = Boolean(modProgress?.passed);
+                          const modAttempts = modProgress?.attempt_count ?? 0;
+
                           return (
-                            <div
-                              key={lesson.id}
-                              onClick={() => handleSelectLesson(lesson)}
-                              className={`p-3 rounded-lg border transition-all flex items-center justify-between gap-3 ${
-                                isLocked
-                                  ? 'opacity-50 hover:opacity-70 bg-[#07090e] border-slate-800/60 cursor-not-allowed select-none'
-                                  : isCurrent
-                                  ? 'bg-emerald-950/30 border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.15)] cursor-pointer'
-                                  : 'bg-[#0a0d15] border-hairline hover:bg-slate-800/40 hover:border-slate-700 cursor-pointer'
-                              }`}
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <span className={`font-mono text-xs font-bold ${isCurrent ? 'text-emerald-400' : isLocked ? 'text-slate-600' : 'text-slate-500'}`}>
-                                  {lesson.num}
-                                </span>
-                                <div className="truncate">
-                                  <h5 className={`text-xs font-semibold ${isCurrent ? 'text-white' : isLocked ? 'text-slate-500' : 'text-slate-300'} truncate flex items-center gap-1.5`}>
-                                    <span>{lesson.title}</span>
-                                  </h5>
-                                  <span className="text-[10px] font-mono text-slate-500">{lesson.duration}</span>
+                            <div key={lesson.id} className="space-y-1.5">
+                              <div
+                                onClick={() => handleSelectLesson(lesson)}
+                                className={`p-3 rounded-lg border transition-all flex items-center justify-between gap-3 ${
+                                  isLocked
+                                    ? 'opacity-50 hover:opacity-70 bg-[#07090e] border-slate-800/60 cursor-not-allowed select-none'
+                                    : isCurrent
+                                    ? 'bg-emerald-950/30 border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.15)] cursor-pointer'
+                                    : 'bg-[#0a0d15] border-hairline hover:bg-slate-800/40 hover:border-slate-700 cursor-pointer'
+                                }`}
+                              >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <span className={`font-mono text-xs font-bold ${isCurrent ? 'text-emerald-400' : isLocked ? 'text-slate-600' : 'text-slate-500'}`}>
+                                    {lesson.num}
+                                  </span>
+                                  <div className="truncate">
+                                    <h5 className={`text-xs font-semibold ${isCurrent ? 'text-white' : isLocked ? 'text-slate-500' : 'text-slate-300'} truncate flex items-center gap-1.5`}>
+                                      <span>{lesson.title}</span>
+                                    </h5>
+                                    <span className="text-[10px] font-mono text-slate-500">{lesson.duration}</span>
+                                  </div>
+                                </div>
+                                <div className="shrink-0 flex items-center gap-1.5">
+                                  {isVerified ? (
+                                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[11px] font-bold" title="Keyword Verified">
+                                      ✓
+                                    </span>
+                                  ) : isLocked ? (
+                                    <span className="w-5 h-5 rounded-full bg-slate-900 border border-slate-800 text-slate-500 flex items-center justify-center text-[11px]" title="Locked Module">
+                                      🔒
+                                    </span>
+                                  ) : (
+                                    <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px]" title="Ready To Validate">
+                                      ○
+                                    </span>
+                                  )}
                                 </div>
                               </div>
-                              <div className="shrink-0 flex items-center gap-1.5">
-                                {isVerified ? (
-                                  <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[11px] font-bold" title="Keyword Verified">
-                                    ✓
-                                  </span>
-                                ) : isLocked ? (
-                                  <span className="w-5 h-5 rounded-full bg-slate-900 border border-slate-800 text-slate-500 flex items-center justify-center text-[11px]" title="Locked Module">
-                                    🔒
-                                  </span>
-                                ) : (
-                                  <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px]" title="Ready To Validate">
-                                    ○
-                                  </span>
-                                )}
-                              </div>
+
+                              {/* Aligned Indented/Nested Module Button Under Lessons 02-05 */}
+                              {alignedModule && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleSelectModule(lesson, alignedModule)}
+                                  className={`w-[calc(100%-1rem)] ml-4 px-3 py-2 rounded-lg border transition-all flex items-center justify-between gap-2 text-left ${
+                                    isLocked
+                                      ? 'opacity-50 hover:opacity-70 bg-[#07090e] border-slate-800/60 cursor-not-allowed select-none'
+                                      : isModuleSelected
+                                      ? 'bg-emerald-950/35 border-emerald-500/60 shadow-[0_0_15px_rgba(16,185,129,0.18)] cursor-pointer'
+                                      : 'bg-[#070a12] border-hairline hover:bg-slate-800/40 hover:border-slate-600 cursor-pointer'
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-2 min-w-0">
+                                    {isLocked ? (
+                                      <Lock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                    ) : (
+                                      <BookOpen
+                                        className={`w-3.5 h-3.5 shrink-0 ${
+                                          isModulePassed || isModuleSelected
+                                            ? 'text-emerald-400'
+                                            : 'text-slate-400'
+                                        }`}
+                                      />
+                                    )}
+                                    <span
+                                      className={`text-[11px] font-mono font-bold truncate ${
+                                        isLocked
+                                          ? 'text-slate-500'
+                                          : isModuleSelected
+                                          ? 'text-white'
+                                          : 'text-slate-300'
+                                      }`}
+                                    >
+                                      {alignedModule.sidebarTitle}
+                                    </span>
+                                  </div>
+
+                                  <div className="shrink-0 flex items-center gap-1.5 font-mono text-[10px]">
+                                    <span className="px-1.5 py-0.5 rounded bg-[#0e131e] border border-hairline text-slate-400 num-mono whitespace-nowrap">
+                                      {modAttempts} {modAttempts === 1 ? 'Attempt' : 'Attempts'}
+                                    </span>
+                                    {isLocked ? (
+                                      <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-500 font-bold whitespace-nowrap">
+                                        LOCKED
+                                      </span>
+                                    ) : isModulePassed ? (
+                                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/45 text-emerald-300 font-bold whitespace-nowrap">
+                                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                                        <span>PASSED</span>
+                                      </span>
+                                    ) : (
+                                      <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold whitespace-nowrap">
+                                        READY
+                                      </span>
+                                    )}
+                                  </div>
+                                </button>
+                              )}
                             </div>
                           );
                         })}
@@ -4929,184 +5152,204 @@ export default function App() {
               </div>
             </div>
 
-            {/* RIGHT PANEL: VIDEO PLAYER, NOTES, KEYWORD VALIDATOR & WORKSHEET */}
+            {/* RIGHT PANEL: WRITTEN MODULE + AUTO-GRADED QUIZ OR VIDEO PLAYER + WORKSHEET */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="glass-card rounded-xl p-5 border-hairline">
-                
-                {/* Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline mb-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-bold">
-                        {activeLesson.phase === 3 ? 'PRO ARCHIVES' : `PHASE ${activeLesson.phase}`} // LESSON {activeLesson.num}
-                      </span>
-                      <span className="text-[11px] font-mono text-slate-400">{activeLesson.duration}</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-white mt-1">
-                      {activeLesson.num}: {activeLesson.title}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* TIER RESTRICTED DARK TERMINAL NOTICE */}
-                {tierRestrictedNotice && (
-                  <div className="mb-4 p-4 rounded-xl bg-[#090d16] border border-amber-500/50 text-amber-300 font-mono text-xs flex items-start justify-between gap-3 shadow-[0_0_25px_rgba(245,158,11,0.2)] animate-pulse">
-                    <div className="flex items-start gap-2.5">
-                      <Lock className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" />
+              {curriculumPhase === 1 &&
+              activeLessonModuleId &&
+              LESSON_MODULES_BY_ID[activeLessonModuleId] ? (
+                <LessonModulePanel
+                  moduleConfig={LESSON_MODULES_BY_ID[activeLessonModuleId]}
+                  progress={moduleQuizProgress[activeLessonModuleId]}
+                  isSavingProgress={isSavingModuleProgress}
+                  onBackToVideo={() => {
+                    setActiveLessonModuleId(null);
+                    playTone(540, 'sine', 0.03);
+                  }}
+                  onSubmitAttempt={handleSubmitModuleQuizAttempt}
+                  onPlaySuccess={playSuccessChime}
+                  onPlayError={playErrorTone}
+                  onPlayTone={playTone}
+                />
+              ) : (
+                <>
+                  <div className="glass-card rounded-xl p-5 border-hairline">
+                    
+                    {/* Header */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline mb-4">
                       <div>
-                        <div className="font-bold text-amber-400 tracking-wider">MODULE RESTRICTED // TIER UPGRADE REQUIRED</div>
-                        <div className="text-slate-200 mt-1 leading-relaxed">{tierRestrictedNotice}</div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-bold">
+                            {activeLesson.phase === 3 ? 'PRO ARCHIVES' : `PHASE ${activeLesson.phase}`} // LESSON {activeLesson.num}
+                          </span>
+                          <span className="text-[11px] font-mono text-slate-400">{activeLesson.duration}</span>
+                        </div>
+                        <h3 className="text-lg font-bold text-white mt-1">
+                          {activeLesson.num}: {activeLesson.title}
+                        </h3>
                       </div>
                     </div>
-                    <button 
-                      onClick={() => setTierRestrictedNotice(null)}
-                      className="text-amber-400 hover:text-white text-xs font-bold font-mono px-2 py-0.5 cursor-pointer"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                )}
 
-                {/* ACCESS DENIED ALERT BANNER */}
-                {accessDeniedAlert && (
-                  <div className="mb-4 p-3 rounded-lg bg-rose-950/60 border border-rose-500/50 text-rose-300 font-mono text-xs flex items-center justify-between gap-3 shadow-[0_0_15px_rgba(244,63,94,0.2)] animate-pulse">
-                    <div className="flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
-                      <span>{accessDeniedAlert}</span>
-                    </div>
-                    <button 
-                      onClick={() => setAccessDeniedAlert(null)}
-                      className="text-rose-400 hover:text-white text-xs font-bold font-mono px-2 py-0.5 cursor-pointer"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                )}
-
-                {/* Embedded Responsive Video Player Container */}
-                <div className="relative rounded-xl overflow-hidden bg-black border border-slate-800 shadow-2xl aspect-video group">
-                  <iframe
-                    id="activeLessonFrame"
-                    src={activeLesson.driveId ? `https://drive.google.com/file/d/${activeLesson.driveId}/preview` : activeLesson.videoUrl}
-                    className="w-full h-full border-0"
-                    allow="autoplay; encrypted-media; fullscreen"
-                    allowFullScreen
-                  />
-                </div>
-
-                {/* Lesson Notes & Keyword Validator */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                  
-                  {/* Notes */}
-                  <div className="p-4 rounded-xl bg-[#0a0d15] border border-hairline">
-                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">
-                      <ShieldAlert className="w-4 h-4 text-emerald-400" />
-                      <span>Lesson Execution Notes</span>
-                    </div>
-                    <ul className="space-y-2 text-xs text-slate-300">
-                      {activeLesson.notes.map((n, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-emerald-400 font-bold">›</span>
-                          <span>{n}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Secret Keyword Validator */}
-                  <div className="p-4 rounded-xl bg-[#0a0d15] border border-hairline flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
-                          <Key className="w-4 h-4" />
-                          <span>Secret Keyword Validator</span>
+                    {/* TIER RESTRICTED DARK TERMINAL NOTICE */}
+                    {tierRestrictedNotice && (
+                      <div className="mb-4 p-4 rounded-xl bg-[#090d16] border border-amber-500/50 text-amber-300 font-mono text-xs flex items-start justify-between gap-3 shadow-[0_0_25px_rgba(245,158,11,0.2)] animate-pulse">
+                        <div className="flex items-start gap-2.5">
+                          <Lock className="w-5 h-5 shrink-0 text-amber-400 mt-0.5" />
+                          <div>
+                            <div className="font-bold text-amber-400 tracking-wider">MODULE RESTRICTED // TIER UPGRADE REQUIRED</div>
+                            <div className="text-slate-200 mt-1 leading-relaxed">{tierRestrictedNotice}</div>
+                          </div>
                         </div>
-                        <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
-                            unlockedKeywords.includes(activeLesson.id)
-                              ? 'bg-emerald-950 border border-emerald-500/30 text-emerald-400'
-                              : 'bg-slate-800 text-slate-400'
-                          }`}
+                        <button 
+                          onClick={() => setTierRestrictedNotice(null)}
+                          className="text-amber-400 hover:text-white text-xs font-bold font-mono px-2 py-0.5 cursor-pointer"
                         >
-                          {unlockedKeywords.includes(activeLesson.id) ? 'VERIFIED' : 'UNVERIFIED'}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400 mb-2">
-                        Enter the secret keyword revealed at the video timestamp watermark to verify completion.
-                      </p>
-
-                      <div className="space-y-2">
-                        <input
-                          type="text"
-                          value={inputKeyword}
-                          onChange={(e) => setInputKeyword(e.target.value)}
-                          placeholder="e.g. DISPLACEMENT"
-                          className="w-full bg-[#07090e] border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono uppercase tracking-widest text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
-                        />
-                        <div className="flex items-center justify-between">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              alert(
-                                `[SECRET KEYWORD HINT]\n\nLesson ${activeLesson.num} Hint: "${activeLesson.hint}"\nTarget keyword has ${activeLesson.secretKeyword.length} characters.`
-                              )
-                            }
-                            className="text-[10px] font-mono text-slate-500 hover:text-slate-300 underline cursor-pointer"
-                          >
-                            Need Hint?
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleValidateKeyword}
-                            className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono transition-colors cursor-pointer"
-                          >
-                            VALIDATE KEY
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {keywordFeedback && (
-                      <div
-                        className={`mt-2 text-xs font-mono ${
-                          keywordFeedback.type === 'success' ? 'text-emerald-400 font-bold' : 'text-rose-400'
-                        }`}
-                      >
-                        {keywordFeedback.msg}
+                          ✕
+                        </button>
                       </div>
                     )}
 
+                    {/* ACCESS DENIED ALERT BANNER */}
+                    {accessDeniedAlert && (
+                      <div className="mb-4 p-3 rounded-lg bg-rose-950/60 border border-rose-500/50 text-rose-300 font-mono text-xs flex items-center justify-between gap-3 shadow-[0_0_15px_rgba(244,63,94,0.2)] animate-pulse">
+                        <div className="flex items-center gap-2">
+                          <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+                          <span>{accessDeniedAlert}</span>
+                        </div>
+                        <button 
+                          onClick={() => setAccessDeniedAlert(null)}
+                          className="text-rose-400 hover:text-white text-xs font-bold font-mono px-2 py-0.5 cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Embedded Responsive Video Player Container */}
+                    <div className="relative rounded-xl overflow-hidden bg-black border border-slate-800 shadow-2xl aspect-video group">
+                      <iframe
+                        id="activeLessonFrame"
+                        src={activeLesson.driveId ? `https://drive.google.com/file/d/${activeLesson.driveId}/preview` : activeLesson.videoUrl}
+                        className="w-full h-full border-0"
+                        allow="autoplay; encrypted-media; fullscreen"
+                        allowFullScreen
+                      />
+                    </div>
+
+                    {/* Lesson Notes & Keyword Validator */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                      
+                      {/* Notes */}
+                      <div className="p-4 rounded-xl bg-[#0a0d15] border border-hairline">
+                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2">
+                          <ShieldAlert className="w-4 h-4 text-emerald-400" />
+                          <span>Lesson Execution Notes</span>
+                        </div>
+                        <ul className="space-y-2 text-xs text-slate-300">
+                          {activeLesson.notes.map((n, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <span className="text-emerald-400 font-bold">›</span>
+                              <span>{n}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Secret Keyword Validator */}
+                      <div className="p-4 rounded-xl bg-[#0a0d15] border border-hairline flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
+                              <Key className="w-4 h-4" />
+                              <span>Secret Keyword Validator</span>
+                            </div>
+                            <span
+                              className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                                unlockedKeywords.includes(activeLesson.id)
+                                  ? 'bg-emerald-950 border border-emerald-500/30 text-emerald-400'
+                                  : 'bg-slate-800 text-slate-400'
+                              }`}
+                            >
+                              {unlockedKeywords.includes(activeLesson.id) ? 'VERIFIED' : 'UNVERIFIED'}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-400 mb-2">
+                            Enter the secret keyword revealed at the video timestamp watermark to verify completion.
+                          </p>
+
+                          <div className="space-y-2">
+                            <input
+                              type="text"
+                              value={inputKeyword}
+                              onChange={(e) => setInputKeyword(e.target.value)}
+                              placeholder="e.g. DISPLACEMENT"
+                              className="w-full bg-[#07090e] border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono uppercase tracking-widest text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+                            />
+                            <div className="flex items-center justify-between">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  alert(
+                                    `[SECRET KEYWORD HINT]\n\nLesson ${activeLesson.num} Hint: "${activeLesson.hint}"\nTarget keyword has ${activeLesson.secretKeyword.length} characters.`
+                                  )
+                                }
+                                className="text-[10px] font-mono text-slate-500 hover:text-slate-300 underline cursor-pointer"
+                              >
+                                Need Hint?
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleValidateKeyword}
+                                className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono transition-colors cursor-pointer"
+                              >
+                                VALIDATE KEY
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {keywordFeedback && (
+                          <div
+                            className={`mt-2 text-xs font-mono ${
+                              keywordFeedback.type === 'success' ? 'text-emerald-400 font-bold' : 'text-rose-400'
+                            }`}
+                          >
+                            {keywordFeedback.msg}
+                          </div>
+                        )}
+
+                      </div>
+
+                    </div>
+
                   </div>
 
-                </div>
-
-              </div>
-
-              {/* Per-Lesson Assignment & Chart Markup Submission Panel */}
-              <LessonAssignmentPanel
-                activeLessonId={activeLesson.id}
-                activeLessonDuration={activeLesson.duration}
-                isTierLocked={
-                  (activeLesson.phase === 2 && !isPhase2Unlocked) ||
-                  (activeLesson.phase === 3 && !isProUnlocked)
-                }
-                currentStudent={currentStudent}
-                submissionsByAssignmentId={studentAssignmentsById}
-                onSubmissionSaved={(record) => {
-                  setStudentAssignmentsById((prev) => ({
-                    ...prev,
-                    [record.lesson_id]: record
-                  }));
-                  if (isMasterAccount) {
-                    setPendingAssignmentsCount((c) => c + 1);
-                  }
-                }}
-                onToast={showAdminToast}
-                onPlaySuccess={playSuccessChime}
-                onPlayError={playErrorTone}
-                onPlayTone={playTone}
-                onOpenLightbox={openChartLightbox}
-              />
+                  {/* Per-Lesson Assignment & Chart Markup Submission Panel */}
+                  <LessonAssignmentPanel
+                    activeLessonId={activeLesson.id}
+                    activeLessonDuration={activeLesson.duration}
+                    isTierLocked={
+                      (activeLesson.phase === 2 && !isPhase2Unlocked) ||
+                      (activeLesson.phase === 3 && !isProUnlocked)
+                    }
+                    currentStudent={currentStudent}
+                    submissionsByAssignmentId={studentAssignmentsById}
+                    onSubmissionSaved={(record) => {
+                      setStudentAssignmentsById((prev) => ({
+                        ...prev,
+                        [record.lesson_id]: record
+                      }));
+                      if (isMasterAccount) {
+                        setPendingAssignmentsCount((c) => c + 1);
+                      }
+                    }}
+                    onToast={showAdminToast}
+                    onPlaySuccess={playSuccessChime}
+                    onPlayError={playErrorTone}
+                    onPlayTone={playTone}
+                    onOpenLightbox={openChartLightbox}
+                  />
+                </>
+              )}
             </div>
 
           </div>

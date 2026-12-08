@@ -184,3 +184,71 @@ export function extractDailyChartStoragePath(imageUrl: unknown): string | null {
     return null;
   }
 }
+
+export type LessonModuleId = 'module_01' | 'module_02' | 'module_03' | 'module_04';
+
+export interface ModuleQuizProgressRecord {
+  id?: string;
+  student_id: string;
+  module_id: LessonModuleId;
+  attempt_count: number;
+  best_score: number;
+  latest_score: number;
+  passed: boolean;
+  updated_at: string;
+}
+
+export type ModuleQuizProgressMap = Partial<Record<LessonModuleId, ModuleQuizProgressRecord>>;
+
+export const MODULE_QUIZ_LOCAL_PREFIX = 'rjs_module_quiz_progress_';
+
+export function loadLocalModuleQuizProgress(studentId?: string | null): ModuleQuizProgressMap {
+  const key = `${MODULE_QUIZ_LOCAL_PREFIX}${studentId || 'guest'}`;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return {};
+    return parsed as ModuleQuizProgressMap;
+  } catch {
+    return {};
+  }
+}
+
+export function saveLocalModuleQuizProgress(
+  studentId: string | null | undefined,
+  progressMap: ModuleQuizProgressMap
+): void {
+  const key = `${MODULE_QUIZ_LOCAL_PREFIX}${studentId || 'guest'}`;
+  try {
+    localStorage.setItem(key, JSON.stringify(progressMap));
+  } catch {}
+}
+
+export function mergeModuleQuizProgressMaps(
+  localMap: ModuleQuizProgressMap,
+  cloudRows: ModuleQuizProgressRecord[]
+): ModuleQuizProgressMap {
+  const merged: ModuleQuizProgressMap = { ...localMap };
+  for (const row of cloudRows) {
+    if (!row || !row.module_id) continue;
+    const modId = row.module_id as LessonModuleId;
+    const existing = merged[modId];
+    if (!existing) {
+      merged[modId] = row;
+    } else {
+      const cloudTime = Date.parse(row.updated_at || '') || 0;
+      const localTime = Date.parse(existing.updated_at || '') || 0;
+      merged[modId] = {
+        ...row,
+        attempt_count: Math.max(Number(row.attempt_count) || 0, Number(existing.attempt_count) || 0),
+        best_score: Math.max(Number(row.best_score) || 0, Number(existing.best_score) || 0),
+        latest_score: cloudTime >= localTime ? Number(row.latest_score) || 0 : Number(existing.latest_score) || 0,
+        passed: Boolean(row.passed || existing.passed),
+        updated_at: cloudTime >= localTime ? row.updated_at : existing.updated_at
+      };
+    }
+  }
+  return merged;
+}
+

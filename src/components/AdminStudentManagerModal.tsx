@@ -13,12 +13,19 @@ import {
   TrendingUp,
   ArrowUpRight
 } from 'lucide-react';
-import { supabase, StudentSession, extractCurrentPhase } from '../lib/supabase';
+import {
+  supabase,
+  StudentSession,
+  extractCurrentPhase,
+  LessonModuleId,
+  ModuleQuizProgressRecord
+} from '../lib/supabase';
 import {
   extractLessonIdsFromCloud,
   extractQuizProgressFromCloud,
   mergeCurrentPhaseIntoCloudLessons
 } from '../data/quizData';
+import { LESSON_MODULES } from '../data/lessonModulesData';
 
 interface TradeSummary {
   count: number;
@@ -55,6 +62,9 @@ export const AdminStudentManagerModal: React.FC<AdminStudentManagerModalProps> =
 }) => {
   const [students, setStudents] = useState<StudentSession[]>([]);
   const [tradeSummaryByStudent, setTradeSummaryByStudent] = useState<Record<string, TradeSummary>>({});
+  const [moduleProgressByStudent, setModuleProgressByStudent] = useState<
+    Record<string, Partial<Record<LessonModuleId, ModuleQuizProgressRecord>>>
+  >({});
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [updatingStudentId, setUpdatingStudentId] = useState<string | null>(null);
   const [updatingPhaseStudentId, setUpdatingPhaseStudentId] = useState<string | null>(null);
@@ -66,14 +76,17 @@ export const AdminStudentManagerModal: React.FC<AdminStudentManagerModalProps> =
     setIsLoading(true);
     setFetchError(null);
     try {
-      const [studentsRes, tradesRes] = await Promise.all([
+      const [studentsRes, tradesRes, moduleProgRes] = await Promise.all([
         supabase
           .from('students')
           .select('*')
           .order('created_at', { ascending: true }),
         supabase
           .from('trade_logs')
-          .select('student_id, net_pnl')
+          .select('student_id, net_pnl'),
+        supabase
+          .from('module_quiz_progress')
+          .select('student_id, module_id, attempt_count, best_score, latest_score, passed, updated_at')
       ]);
 
       if (studentsRes.error) {
@@ -109,6 +122,18 @@ export const AdminStudentManagerModal: React.FC<AdminStudentManagerModalProps> =
         }
       }
       setTradeSummaryByStudent(summaryMap);
+
+      const modMap: Record<string, Partial<Record<LessonModuleId, ModuleQuizProgressRecord>>> = {};
+      if (!moduleProgRes.error && Array.isArray(moduleProgRes.data)) {
+        for (const row of moduleProgRes.data as ModuleQuizProgressRecord[]) {
+          if (!row.student_id || !row.module_id) continue;
+          if (!modMap[row.student_id]) {
+            modMap[row.student_id] = {};
+          }
+          modMap[row.student_id][row.module_id] = row;
+        }
+      }
+      setModuleProgressByStudent(modMap);
     } catch (err: any) {
       console.error('Admin roster fetch error:', err);
       setFetchError(err?.message || 'Unable to load enrolled student roster from Supabase.');
@@ -463,6 +488,50 @@ export const AdminStudentManagerModal: React.FC<AdminStudentManagerModalProps> =
                         </span>
                       </span>
                     </div>
+
+                    {/* Phase 1 Written Module Retry Counts */}
+                    {(() => {
+                      const stuMods = moduleProgressByStudent[student.id] || {};
+                      const totalModAttempts = LESSON_MODULES.reduce(
+                        (sum, m) => sum + (stuMods[m.id]?.attempt_count || 0),
+                        0
+                      );
+                      const passedModCount = LESSON_MODULES.filter(
+                        (m) => stuMods[m.id]?.passed
+                      ).length;
+
+                      return (
+                        <div className="flex items-center flex-wrap gap-1.5 text-[10px] font-mono text-slate-400 pt-0.5">
+                          <span className="text-slate-500 uppercase tracking-wider mr-0.5">
+                            Module Retries ({passedModCount}/4 Passed · {totalModAttempts} Total):
+                          </span>
+                          {LESSON_MODULES.map((m) => {
+                            const rec = stuMods[m.id];
+                            const attempts = rec?.attempt_count || 0;
+                            const passed = Boolean(rec?.passed);
+                            const best = rec?.best_score || 0;
+                            return (
+                              <span
+                                key={m.id}
+                                title={`Module ${m.moduleNumber}: ${attempts} attempts · Best: ${best}%`}
+                                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border num-mono ${
+                                  passed
+                                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                                    : attempts > 0
+                                    ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                                    : 'bg-[#0e131e] border-hairline text-slate-500'
+                                }`}
+                              >
+                                <strong>{m.shortLabel}:</strong>
+                                <span>{attempts} {attempts === 1 ? 'try' : 'tries'}</span>
+                                {best > 0 && <span className="opacity-80">({best}%)</span>}
+                                {passed && <span>✓</span>}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {/* Phase Promotion + Access Controls */}
